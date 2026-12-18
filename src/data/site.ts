@@ -7,7 +7,12 @@ export const site = {
   phone: '+91 98404 67989',
   phoneHref: 'tel:+919840467989',
   whatsapp: '919840467989',
-  email: 'sgrinvestments@outlook.com',
+  email: 'service@sgrinvestments.in',
+  phones: [
+    { label: '+91 98404 67989', href: 'tel:+919840467989' },
+    { label: '+91 98401 75522', href: 'tel:+919840175522' },
+    { label: '+91 99400 15144', href: 'tel:+919940015144' },
+  ],
   portfolioUrl: '#', // [partner platform URL]
   hours: '[Mon–Sat, 10 am – 6 pm] · visits by appointment',
   arn: 'ARN-321706',

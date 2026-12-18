@@ -46,7 +46,7 @@ const mapQuery = encodeURIComponent('Raksha Complex, TM Maistry Street, Thiruvan
       <aside class="direct">
         <h2>Reach us directly</h2>
         <ul>
-          <li><span class="ic"><Icon name="phone" /></span><div><small>Call</small><a href={site.phoneHref}>{site.phone}</a></div></li>
+          <li><span class="ic"><Icon name="phone" /></span><div><small>Call</small>{site.phones.map((p, i) => <>{i > 0 && <br />}<a href={p.href}>{p.label}</a></>)}</div></li>
           <li><span class="ic"><Icon name="whatsapp" /></span><div><small>WhatsApp</small><a href={waLink()} target="_blank" rel="noopener">{site.phone}</a> · fastest reply</div></li>
           <li><span class="ic"><Icon name="mail" /></span><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
           <li><span class="ic"><Icon name="pin" /></span><div><small>Office</small>{site.address}</div></li>

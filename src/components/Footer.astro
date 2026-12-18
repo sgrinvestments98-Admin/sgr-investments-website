@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
         <address>
           {site.legalName}<br />
           {site.address}<br />
-          <a href={site.phoneHref}>{site.phone}</a><br />
+          {site.phones.map((p, i) => <>{i > 0 && ' · '}<a href={p.href}>{p.label}</a></>)}<br />
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </address>
       </div>
