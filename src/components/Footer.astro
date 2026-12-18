@@ -1,0 +1,80 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, nav, legal } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo />
+        <address>
+          <span class="ph">{site.legalName}</span><br />
+          {site.address}<br />
+          <a href={site.phoneHref}>{site.phone}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          {nav.map(i => <li><a href={i.href}>{i.label}</a></li>)}
+          <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio <span class="muted">(partner platform)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>{legal.map(i => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul class="social">
+          <li><a href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a></li>
+          <li><a href={site.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" /> YouTube</a></li>
+          <li><a href={site.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="regs">
+      <p class="regs__title">Regulatory registrations</p>
+      <p><strong>Mutual Fund Distribution:</strong> SGR Investments is registered with the Association of Mutual Funds in India (AMFI) as a Mutual Fund Distributor. <strong>{site.arn}</strong> (Valid till: {site.arnValidTill}) · <strong>EUIN:</strong> {site.euin}</p>
+      <p><strong>Insurance Distribution:</strong> IRDAI-licensed agent · <strong>Licence No.:</strong> <span class="ph">{site.irdaiLicence}</span> (Valid till: <span class="ph">{site.irdaiValidTill}</span>)</p>
+      <p><strong>Specialised Investment Funds (SIF):</strong> {site.sifCert}</p>
+    </div>
+
+    <p class="disclaimer"><strong>Standard Risk Disclaimer:</strong> Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance may or may not be sustained in the future. Insurance is the subject matter of solicitation. Bonds, corporate fixed deposits and REITs carry credit, interest-rate and liquidity risk and are not guaranteed by SGR Investments. SGR Investments is a distributor of financial products, not a SEBI-registered Investment Adviser or Research Analyst. We earn commission from AMCs, insurers and issuers; direct plans are available from the AMCs without distributor commission. Please make payments only in favour of the scheme, insurer or issuer, never in cash.</p>
+
+    <p class="footer-links">
+      <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES Portal</a>
+      <a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR (Online Dispute Resolution)</a>
+      <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener">IRDAI Bima Bharosa</a>
+      <span>Grievances: <span class="ph">{site.grievance}</span></span>
+    </p>
+
+    <p class="copyright">© {year} SGR Investments. All rights reserved.</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: var(--muted-light); padding: 4rem 0 2rem; font-size: .88rem; }
+  .site-footer a { color: var(--muted-light); text-decoration: none; }
+  .site-footer a:hover { color: var(--heading-cream); }
+  .site-footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+  .site-footer h4 { color: #fff; font-size: .9rem; margin-bottom: 1rem; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .social a { display: inline-flex; align-items: center; gap: .5rem; }
+  address { font-style: normal; margin-top: 1.2rem; line-height: 1.7; }
+  .muted { opacity: .7; }
+  .regs { margin-top: 3rem; border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.6rem 1.8rem; background: rgba(255,255,255,.02); }
+  .regs__title { text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; color: #fff; margin-bottom: 1.2rem; }
+  .regs p:not(.regs__title) { margin-bottom: .6rem; }
+  .regs strong { color: #fff; }
+  .disclaimer { margin-top: 2rem; font-size: .78rem; line-height: 1.7; }
+  .disclaimer strong { color: #fff; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .8rem; }
+  .footer-links a { text-decoration: underline; }
+  .copyright { border-top: 1px solid var(--line-dark); padding-top: 1.5rem; margin-top: 1.5rem; font-size: .78rem; }
+  @media (max-width: 860px) { .site-footer__top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .site-footer__top { grid-template-columns: 1fr; } }
+</style>

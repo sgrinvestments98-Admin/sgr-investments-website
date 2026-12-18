@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GoldArt from '../components/GoldArt.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Home">
+  <PageHero eyebrow="Since 1998 · Thiruvanmiyur, Chennai" title="Bull or bear, we stay the course with you.">
+    <p>Shared layout preview. The full homepage is built in step 2.</p>
+    <GoldArt slot="art" label="Bull and bear render" />
+  </PageHero>
+  <CtaBand title="Whatever the market's mood, start with one honest conversation." secondary="call" />
+</Base>

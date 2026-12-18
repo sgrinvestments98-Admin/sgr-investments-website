@@ -1,0 +1,67 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/') ||
+  (href === '/services' && ['/mutual-funds','/insurance','/bonds','/corporate-fds','/reits'].some(p => path.startsWith(p)));
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {nav.map(item => (
+          <li><a href={item.href} class:list={[{ active: isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__cta">
+      <a class="btn btn--ghost btn--sm" href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a>
+      <a class="btn btn--cream btn--sm" href="/#plan">Get your plan</a>
+    </div>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <ul>
+      {nav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a></li>
+    </ul>
+    <a class="btn btn--cream" href="/#plan">Get your plan</a>
+  </div>
+  <div class="site-header__rule" aria-hidden="true"></div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const panel = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    if (panel) panel.hidden = open;
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(36,27,20,.96); backdrop-filter: blur(8px); }
+  .site-header__inner { display: flex; align-items: center; gap: 2rem; height: 76px; }
+  .site-nav { margin-left: auto; }
+  .site-nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .site-nav a { color: var(--cream); text-decoration: none; font-size: .92rem; padding: .4rem 0; border-bottom: 2px solid transparent; }
+  .site-nav a:hover { color: var(--heading-cream); }
+  .site-nav a.active { border-bottom-color: var(--orange); }
+  .site-header__cta { display: flex; gap: .6rem; }
+  .btn--sm { padding: .55rem 1.1rem; font-size: .85rem; }
+  .site-header__rule { height: 3px; background: linear-gradient(90deg, var(--orange) 0 60%, var(--green) 60% 100%); }
+  .menu-toggle { display: none; margin-left: auto; background: none; border: 0; padding: .5rem; cursor: pointer; }
+  .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--cream); margin: 5px 0; }
+  .mobile-nav { padding: 1rem 1.5rem 1.5rem; background: var(--bg-dark-2); }
+  .mobile-nav ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .mobile-nav a:not(.btn) { display: block; padding: .7rem 0; color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--line-dark); }
+  @media (max-width: 980px) {
+    .site-nav, .site-header__cta { display: none; }
+    .menu-toggle { display: block; }
+  }
+  @media (min-width: 981px) { .mobile-nav { display: none !important; } }
+</style>

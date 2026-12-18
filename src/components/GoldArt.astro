@@ -1,0 +1,19 @@
+---
+// Stand-in for the gold 3D hero renders. Replace with the real images in /public/art/.
+interface Props { label: string; }
+const { label } = Astro.props;
+---
+<div class="gold-art" role="img" aria-label={label}>
+  <div class="gold-art__shape"></div>
+  <span>{label}</span>
+</div>
+<style>
+  .gold-art { width: 280px; aspect-ratio: 1; display: grid; place-items: center; position: relative; }
+  .gold-art__shape {
+    width: 70%; aspect-ratio: 1; border-radius: 28%;
+    background: radial-gradient(circle at 35% 30%, #fff1c9, #e2b866 45%, #a87a2c 80%);
+    box-shadow: 0 30px 60px rgba(0,0,0,.5), inset -10px -14px 30px rgba(90,60,10,.45);
+    transform: rotate(-8deg);
+  }
+  .gold-art span { position: absolute; bottom: 4px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-light); }
+</style>

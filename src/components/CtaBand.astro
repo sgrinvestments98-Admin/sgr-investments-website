@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+interface Props { title?: string; text?: string; secondary?: 'whatsapp' | 'call'; }
+const {
+  title = 'Not sure where to start?',
+  text = 'Tell us your goal and timeline. We will explain the options, what they cost and how we are paid, before you decide anything.',
+  secondary = 'whatsapp',
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--dark" href="/#plan">Get your plan <Icon name="arrow" /></a>
+      {secondary === 'whatsapp'
+        ? <a class="btn btn--green" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+        : <a class="btn btn--ghost-dark" href="/contact">Book a call</a>}
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { background: var(--orange); color: var(--ink); padding: clamp(3rem, 6vw, 4.5rem) 0; }
+  .cta-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .cta-band__inner > div:first-child { flex: 1 1 480px; max-width: 680px; }
+  .cta-band h2 { margin-bottom: .4rem; color: var(--ink); }
+  .cta-band p { max-width: 560px; margin: 0; }
+  .cta-band__actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .cta-band .btn--ghost-dark { border-color: var(--ink); }
+</style>

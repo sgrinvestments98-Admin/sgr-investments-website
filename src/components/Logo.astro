@@ -1,0 +1,20 @@
+---
+// SGR cube logo, recoloured for dark backgrounds (original in /public/logo-original.png).
+interface Props { size?: number; showText?: boolean; }
+const { size = 42, showText = true } = Astro.props;
+---
+<a href="/" class="logo" aria-label="SGR Investments home">
+  <img src="/logo-dark-bg.png" width={size} height={size} alt="" />
+  {showText && (
+    <span class="logo__text">
+      <strong>SGR INVESTMENTS</strong>
+      <small>SINCE 1998 · CHENNAI</small>
+    </span>
+  )}
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--heading-cream); }
+  .logo__text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo__text strong { font-size: 1.05rem; letter-spacing: .04em; font-weight: 800; }
+  .logo__text small { font-size: .6rem; letter-spacing: .28em; color: var(--muted-light); margin-top: .25rem; }
+</style>
