@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
       <div class="site-footer__brand">
         <Logo />
         <address>
-          <span class="ph">{site.legalName}</span><br />
+          {site.legalName}<br />
           {site.address}<br />
           <a href={site.phoneHref}>{site.phone}</a><br />
           <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -50,7 +50,6 @@ const year = new Date().getFullYear();
       <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES Portal</a>
       <a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR (Online Dispute Resolution)</a>
       <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener">IRDAI Bima Bharosa</a>
-      <span>Grievances: <span class="ph">{site.grievance}</span></span>
     </p>
 
     <p class="copyright">© {year} SGR Investments. All rights reserved.</p>

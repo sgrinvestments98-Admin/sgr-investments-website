@@ -2,7 +2,7 @@
 export const site = {
   name: 'SGR Investments',
   tagline: 'Since 1998 · Chennai',
-  legalName: '[Legal entity name]',
+  legalName: 'SGR INVESTMENTS',
   address: 'No-14, 1st Floor, Raksha Complex, TM Maistry Street, Vannanthurai, Thiruvanmiyur, Chennai 600042',
   phone: '+91 98404 67989',
   phoneHref: 'tel:+919840467989',
@@ -14,7 +14,6 @@ export const site = {
   arnValidTill: '13-Feb-2028',
   euin: '636921, 621698, 631114',
   sifCert: 'NISM Series V-D certified (Valid till: 12-Oct-2029)',
-  grievance: '[name, email]',
   social: {
     instagram: 'https://www.instagram.com/budgetbuddybalaji_/',
     youtube: '#', // [channel URL]
