@@ -49,3 +49,20 @@ export const legal = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms of Use', href: '/terms-of-use' },
 ];
+
+export const serviceCards = [
+  { slug: 'mutual-funds', title: 'Mutual Funds & SIFs', short: 'SIPs, lump sums, STPs, SWPs and Specialised Investment Funds, across fund houses.', icon: 'trend' },
+  { slug: 'insurance', title: 'Health & Term Insurance', short: 'Help comparing plans, understanding exclusions and waiting periods, and support at claim time.', icon: 'shield' },
+  { slug: 'bonds', title: 'Bonds', short: 'Government and corporate bonds for investors who want regular income.', icon: 'doc' },
+  { slug: 'corporate-fds', title: 'Corporate Fixed Deposits', short: 'Fixed-rate deposits with rated corporate issuers, with the risks spelt out.', icon: 'lock' },
+  { slug: 'reits', title: 'REITs', short: 'Exposure to rent-earning real estate through exchange-listed REIT units.', icon: 'building' },
+];
+
+export const reels = Array.from({ length: 10 }, (_, i) => ({
+  n: String(i + 1).padStart(2, '0'),
+  title: '[Reel title]',
+  views: '[Views]',
+  platform: [2, 5, 9].includes(i) ? 'YouTube' : 'Reel',
+  topic: ['sips', 'tax', 'insurance', 'markets', 'sips', 'markets', 'tax', 'insurance', 'sips', 'markets'][i],
+  url: '#',
+}));

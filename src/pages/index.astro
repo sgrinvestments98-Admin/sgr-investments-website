@@ -1,13 +1,250 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import GoldArt from '../components/GoldArt.astro';
+import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import PlanQuiz from '../components/PlanQuiz.astro';
+import ReelGrid from '../components/ReelGrid.astro';
+import SocialCards from '../components/SocialCards.astro';
+import { site, waLink, serviceCards } from '../data/site';
+
+const help = [
+  { title: 'Mutual Funds & SIFs', text: 'SIPs, lump sums, STPs, SWPs and Specialised Investment Funds.', href: '/mutual-funds' },
+  { title: 'Health Insurance', text: 'Family and individual plans compared plainly, with help at every claim and renewal.', href: '/insurance' },
+  { title: 'Term Insurance', text: 'The right cover for the people who depend on you.', href: '/insurance' },
+  { title: 'Bonds', text: 'Government and corporate bonds for steady interest income.', href: '/bonds' },
+  { title: 'Corporate FDs', text: 'Rated corporate deposits for a fixed tenure, risks explained.', href: '/corporate-fds' },
+  { title: 'REITs', text: 'Rent-earning real estate through exchange-listed REIT units.', href: '/reits' },
+];
+
+const testimonials = [
+  { quote: 'Personal tailor made advices to suit individual requirements and follow up services is the USP of Govindarajan’s financial advisory services.', who: 'Rajendran MD', role: '[city / occupation]' },
+  { quote: 'His approach is not just introducing the product to the customer and selling it, but the end to end hands on service he offers.', who: 'Sudharshan', role: '[city / occupation]' },
+  { quote: '[Third testimonial with written consent, ideally a younger client who found Balaji on Instagram]', who: '[Name', role: 'city / occupation]', ph: true },
+];
 ---
 <Base title="Home">
-  <PageHero eyebrow="Since 1998 · Thiruvanmiyur, Chennai" title="Bull or bear, we stay the course with you.">
-    <p>Shared layout preview. The full homepage is built in step 2.</p>
-    <GoldArt slot="art" label="Bull and bear render" />
-  </PageHero>
-  <CtaBand title="Whatever the market's mood, start with one honest conversation." secondary="call" />
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div>
+        <span class="eyebrow">Since 1998 · Thiruvanmiyur, Chennai</span>
+        <h1>Bull or bear, we stay the course with you.</h1>
+        <p class="hero__lead">Serving Chennai since 1998. Mutual funds, insurance, bonds and deposits, with personalised guidance for your goals, every cost shown upfront, and follow-up for years.</p>
+        <div class="hero__actions">
+          <a class="btn btn--cream" href="#plan">Get a plan for your goal <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <!-- Swap for: <video autoplay muted loop playsinline poster="/art/bull-bear.jpg" src="/art/bull-bear.mp4"></video> -->
+        <div class="hero__video-ph" role="img" aria-label="Gold bull and bear facing each other">
+          <span>[Looping video: gold bull and bear]</span>
+        </div>
+        <p class="hero__caption">On the live site this plays as a looping video: the bull holds its ground as the bear steps back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div><strong>1998</strong><span>Serving families since</span></div>
+      <div><strong>{site.arn}</strong><span>AMFI-registered MFD</span></div>
+      <div><strong>IRDAI</strong><span>Licensed for insurance</span></div>
+      <div><strong>28.1K</strong><span>Instagram followers · also on YouTube &amp; Facebook</span></div>
+    </div>
+  </section>
+
+  <!-- Two moods -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="split-head">
+        <h2>Every market has <span class="accent">two moods.</span></h2>
+        <p>Rising prices tempt people to chase. Falling prices tempt them to quit. Our job is the same in both: keep you on plan.</p>
+      </div>
+      <div class="grid grid-2 moods">
+        <div class="card">
+          <span class="mood-tag">Bull market · prices rising</span>
+          <h3>We keep you disciplined.</h3>
+          <p>A review before you add more, a step-up only if it fits your goal, and a reminder that nothing rises forever.</p>
+        </div>
+        <div class="card card--ink">
+          <span class="mood-tag">Bear market · prices falling</span>
+          <h3>We keep you calm.</h3>
+          <p>We call you before you panic, walk through your plan together, and help you decide with the facts in front of you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we help with -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="split-head">
+        <h2>What we help with</h2>
+        <p>Each option shown with its costs, its risks and our commission. You decide.</p>
+      </div>
+      <div class="help-grid">
+        {help.map((h, i) => (
+          <a class="help-item" href={h.href}>
+            <span class="help-item__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan quiz -->
+  <section class="section plan" id="plan">
+    <div class="container plan__inner">
+      <div>
+        <span class="eyebrow">Personalised, not a calculator</span>
+        <h2>Tell us about you. We'll plan around it.</h2>
+        <p>Six quick taps: what you need, your goal, your age, how much and by when. Balaji or Shri Govindarajan then reply with guidance for your situation, on WhatsApp or a call.</p>
+        <ol class="plan__steps">
+          <li>Answer a few questions</li>
+          <li>We review your situation</li>
+          <li>We call or WhatsApp you within a working day</li>
+        </ol>
+      </div>
+      <PlanQuiz />
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section class="section section--cream">
+    <div class="container">
+      <h2 class="center">Our <span class="accent">leadership</span></h2>
+      <div class="grid grid-2 leaders">
+        <div class="card leader">
+          <div class="leader__photo"><span>[Shri Govindarajan, studio portrait]</span></div>
+          <div>
+            <span class="mood-tag">Founder</span>
+            <h3>Shri Govindarajan</h3>
+            <p>Founded SGR Investments in 1998 and built its practice of clear explanations, complete paperwork and steady follow-up.</p>
+          </div>
+        </div>
+        <div class="card leader">
+          <div class="leader__photo"><span>[Balaji G, portrait]</span></div>
+          <div>
+            <span class="mood-tag">Director</span>
+            <h3>Balaji G</h3>
+            <p>Leads the practice today. Explains personal finance to 28,000+ followers on Instagram as @budgetbuddybalaji_, and brings the same clarity to every client meeting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reels -->
+  <section class="section section--dark">
+    <div class="container">
+      <span class="eyebrow">Balaji's top 10</span>
+      <div class="split-head split-head--tight">
+        <h2>Money, explained in a minute</h2>
+        <a class="see-all" href="/reels">See all 10 →</a>
+      </div>
+      <ReelGrid count={5} />
+      <p class="eyebrow follow-label">Follow Balaji wherever you watch</p>
+      <SocialCards />
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--cream">
+    <div class="container">
+      <h2>In our clients' words</h2>
+      <div class="grid grid-3">
+        {testimonials.map(t => (
+          <figure class:list={['card', 'quote', { 'quote--ph': t.ph }]}>
+            <blockquote>{t.ph ? <span class="ph">{t.quote}</span> : `“${t.quote}”`}</blockquote>
+            <figcaption><strong>{t.who}</strong> · <span class="ph">{t.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="fineprint">Testimonials reflect individual experiences and are not a guarantee of future results. <span class="ph">[Confirm testimonial use is permitted under AMFI and IRDAI advertising rules before publishing.]</span></p>
+    </div>
+  </section>
+
+  <CtaBand title="Whatever the market's mood, start with one honest conversation." text="" secondary="call" />
 </Base>
+
+<style>
+  .hero {
+    color: var(--cream);
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 90px, rgba(255,235,200,.035) 90px 150px),
+      radial-gradient(ellipse at 75% 40%, rgba(226,184,102,.2), transparent 55%),
+      linear-gradient(180deg, #1a130e, #20170f);
+    padding: 4rem 0 4.5rem;
+  }
+  .hero__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+  .hero h1 { color: var(--heading-cream); font-size: clamp(2.6rem, 5.4vw, 4.6rem); max-width: 11ch; }
+  .hero__lead { color: #e8dccb; max-width: 46ch; }
+  .hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .hero__video-ph {
+    aspect-ratio: 16/10; border-radius: 16px; display: grid; place-items: center;
+    background: radial-gradient(ellipse at 50% 60%, rgba(226,184,102,.35), rgba(0,0,0,0) 60%), #1a120c;
+    border: 1px solid var(--line-dark); color: var(--muted-light); font-size: .85rem;
+  }
+  .hero__caption { margin-top: .9rem; font-size: .75rem; color: var(--muted-light); border: 1px solid var(--line-dark); border-radius: 999px; padding: .35rem .9rem; display: inline-block; }
+
+  .stats { background: var(--bg-dark-2); color: var(--muted-light); padding: 1.8rem 0; border-top: 1px solid var(--line-dark); }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .stats strong { display: block; color: var(--heading-cream); font-size: 1.6rem; font-weight: 500; }
+  .stats span { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
+
+  .split-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .split-head h2 { margin: 0; }
+  .split-head p { max-width: 380px; margin: 0; font-size: .92rem; }
+  .split-head--tight { margin-bottom: 1.8rem; }
+
+  .moods .card { padding: 2rem; }
+  .moods h3 { font-size: 1.5rem; }
+  .mood-tag { display: block; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); margin-bottom: .8rem; }
+  .card--ink { background: var(--bg-dark-2); color: var(--muted-light); }
+  .card--ink h3 { color: var(--heading-cream); }
+
+  .help-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 2rem; }
+  .help-item { text-decoration: none; color: inherit; border-top: 1px solid var(--line-dark); padding-top: 1rem; }
+  .help-item:hover h3 { color: var(--orange); }
+  .help-item__n { font-size: .75rem; color: var(--orange); }
+  .help-item h3 { margin: .4rem 0; font-size: 1.15rem; }
+  .help-item p { font-size: .85rem; }
+
+  .plan { background: linear-gradient(180deg, #4a3420, #2e2015); color: #e8dccb; }
+  .plan h2 { color: var(--heading-cream); }
+  .plan__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .plan__steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: .7rem; margin-top: 1.5rem; }
+  .plan__steps li { counter-increment: s; display: flex; gap: .7rem; align-items: center; font-size: .92rem; }
+  .plan__steps li::before { content: counter(s); width: 22px; height: 22px; border-radius: 50%; background: var(--heading-cream); color: var(--ink); display: grid; place-items: center; font-size: .72rem; font-weight: 700; flex: none; }
+  .plan :global(.quiz) { justify-self: end; }
+
+  .center { text-align: center; margin-bottom: 2.5rem; }
+  .leader { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; align-items: center; }
+  .leader__photo { aspect-ratio: 3/4; border-radius: 12px; background: #e6d8c1; display: grid; place-items: center; text-align: center; font-size: .7rem; color: var(--muted-dark); padding: .5rem; }
+  .leader h3 { font-size: 1.5rem; }
+  .leader p { font-size: .9rem; color: var(--muted-dark); }
+
+  .see-all { color: var(--heading-cream); font-size: .9rem; }
+  .follow-label { margin-top: 3rem; }
+
+  .quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .quote blockquote { margin: 0 0 1.5rem; font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
+  .quote figcaption { font-size: .8rem; color: var(--muted-dark); }
+  .quote--ph { background: transparent; border: 1px dashed #c8b89f; }
+  .quote--ph blockquote { font-size: .9rem; }
+  .fineprint { font-size: .72rem; color: var(--muted-dark); margin-top: 1.5rem; }
+
+  @media (max-width: 900px) {
+    .hero__inner, .plan__inner { grid-template-columns: 1fr; }
+    .plan :global(.quiz) { justify-self: start; }
+    .stats__grid, .help-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .leader { grid-template-columns: 1fr; }
+    .leader__photo { max-width: 180px; }
+  }
+</style>

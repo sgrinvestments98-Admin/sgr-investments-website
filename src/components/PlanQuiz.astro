@@ -1,0 +1,85 @@
+---
+// "Six quick taps" question flow. Answers become a pre-filled WhatsApp message to SGR.
+import { site } from '../data/site';
+const steps = [
+  { q: 'Hi! What would you like help with?', key: 'need', options: ['Mutual funds or SIP', 'Health insurance', 'Term insurance', 'Bonds or FDs', 'Review my investments', 'Not sure'] },
+  { q: 'What is the goal?', key: 'goal', options: ['Retirement', 'Child’s education', 'A home', 'Regular income', 'Tax saving', 'Safety net'] },
+  { q: 'Your age?', key: 'age', options: ['Under 30', '30–45', '45–60', '60+'] },
+  { q: 'Roughly how much?', key: 'amount', options: ['Under ₹5,000 a month', '₹5,000–25,000 a month', 'Over ₹25,000 a month', 'A lump sum'] },
+  { q: 'By when?', key: 'when', options: ['Within 3 years', '3–7 years', '7+ years', 'Not sure yet'] },
+  { q: 'How should we reach you?', key: 'contact', options: ['WhatsApp me', 'Call me'] },
+];
+---
+<div class="quiz" data-wa={site.whatsapp}>
+  <div class="quiz__head">
+    <img src="/logo-dark-bg.png" alt="" width="32" height="32" />
+    <div><strong>SGR Investments</strong><small class="quiz__progress">Step 1 of {steps.length}</small></div>
+  </div>
+  <div class="quiz__body" aria-live="polite">
+    {steps.map((s, i) => (
+      <div class="quiz__step" data-step={i} data-key={s.key} hidden={i !== 0}>
+        <p class="quiz__bubble">{s.q}</p>
+        <div class="quiz__options">
+          {s.options.map(o => <button type="button" class="quiz__opt">{o}</button>)}
+        </div>
+      </div>
+    ))}
+    <div class="quiz__done" hidden>
+      <p class="quiz__bubble">Thanks! Tap below to send this to Balaji on WhatsApp. We reply within a working day.</p>
+      <ul class="quiz__summary"></ul>
+      <a class="btn btn--green quiz__send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" class="quiz__restart">Start again</button>
+    </div>
+  </div>
+  <p class="quiz__foot">We share options and costs, not investment advice. Mutual fund investments are subject to market risks.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.quiz').forEach(quiz => {
+    const steps = [...quiz.querySelectorAll<HTMLElement>('.quiz__step')];
+    const done = quiz.querySelector<HTMLElement>('.quiz__done')!;
+    const progress = quiz.querySelector<HTMLElement>('.quiz__progress')!;
+    const summary = quiz.querySelector<HTMLElement>('.quiz__summary')!;
+    const send = quiz.querySelector<HTMLAnchorElement>('.quiz__send')!;
+    const labels: Record<string, string> = { need: 'Looking for', goal: 'Goal', age: 'Age', amount: 'Amount', when: 'Timeline', contact: 'Contact by' };
+    let answers: Record<string, string> = {};
+    const show = (i: number) => {
+      steps.forEach((s, j) => (s.hidden = j !== i));
+      done.hidden = i < steps.length;
+      progress.textContent = i < steps.length ? `Step ${i + 1} of ${steps.length}` : 'All done';
+    };
+    steps.forEach((step, i) => {
+      step.querySelectorAll<HTMLButtonElement>('.quiz__opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          answers[step.dataset.key!] = btn.textContent!.trim();
+          if (i === steps.length - 1) {
+            summary.replaceChildren(...Object.entries(answers).map(([k, v]) => {
+              const li = document.createElement('li');
+              li.textContent = `${labels[k]}: ${v}`;
+              return li;
+            }));
+            const text = 'Hi SGR Investments, I would like a plan.\n' + Object.entries(answers).map(([k, v]) => `${labels[k]}: ${v}`).join('\n');
+            send.href = `https://wa.me/${quiz.dataset.wa}?text=${encodeURIComponent(text)}`;
+          }
+          show(i + 1);
+        });
+      });
+    });
+    quiz.querySelector('.quiz__restart')?.addEventListener('click', () => { answers = {}; show(0); });
+  });
+</script>
+
+<style>
+  .quiz { background: #fbf7f1; color: var(--text-dark); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.45); max-width: 440px; width: 100%; }
+  .quiz__head { display: flex; gap: .7rem; align-items: center; background: var(--bg-dark-2); color: var(--heading-cream); padding: .9rem 1.1rem; }
+  .quiz__head div { display: flex; flex-direction: column; line-height: 1.2; }
+  .quiz__head small { color: var(--muted-light); font-size: .72rem; }
+  .quiz__body { padding: 1.2rem; min-height: 230px; }
+  .quiz__bubble { display: inline-block; background: #efe3cf; border-radius: 14px 14px 14px 4px; padding: .6rem .9rem; font-size: .9rem; }
+  .quiz__options { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+  .quiz__opt, .quiz__restart { font: inherit; font-size: .82rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid #cdbfa9; background: #fff; cursor: pointer; }
+  .quiz__opt:hover { border-color: var(--orange); color: var(--orange-deep); }
+  .quiz__restart { margin-left: .5rem; }
+  .quiz__summary { font-size: .85rem; padding-left: 1.1rem; margin: 0 0 1rem; }
+  .quiz__foot { font-size: .7rem; color: var(--muted-dark); background: #f1e7d8; margin: 0; padding: .7rem 1.1rem; }
+</style>

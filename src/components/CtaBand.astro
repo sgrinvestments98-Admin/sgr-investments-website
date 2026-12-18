@@ -12,7 +12,7 @@ const {
   <div class="container cta-band__inner">
     <div>
       <h2>{title}</h2>
-      <p>{text}</p>
+      {text && <p>{text}</p>}
     </div>
     <div class="cta-band__actions">
       <a class="btn btn--dark" href="/#plan">Get your plan <Icon name="arrow" /></a>

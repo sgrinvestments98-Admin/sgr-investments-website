@@ -1,0 +1,54 @@
+---
+import { reels } from '../data/site';
+interface Props { count?: number; filters?: boolean; }
+const { count = 10, filters = false } = Astro.props;
+const list = reels.slice(0, count);
+---
+{filters && (
+  <div class="reel-filters" role="group" aria-label="Filter reels">
+    {['all', 'sips', 'tax', 'insurance', 'markets'].map((f, i) => (
+      <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f === 'all' ? 'All' : f === 'sips' ? 'SIPs' : f[0].toUpperCase() + f.slice(1)}</button>
+    ))}
+  </div>
+)}
+<div class="reel-grid">
+  {list.map(r => (
+    <a class="reel" href={r.url} data-topic={r.topic}>
+      <div class="reel__cover">
+        <span class="reel__n">{r.n}</span>
+        {filters && <span class:list={['reel__tag', { yt: r.platform === 'YouTube' }]}>{r.platform}</span>}
+        <span class="reel__ph">[Reel or video cover]</span>
+      </div>
+      <p class="reel__title"><span class="ph">{r.title}</span></p>
+      <p class="reel__meta">{filters && <><span class="ph">{r.views}</span> · </>}Talk to us about this →</p>
+    </a>
+  ))}
+</div>
+{filters && (
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.reel-filters button');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.reel').forEach(r => {
+        r.hidden = b.dataset.filter !== 'all' && r.dataset.topic !== b.dataset.filter;
+      });
+    }));
+  </script>
+)}
+<style>
+  .reel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .reel { text-decoration: none; color: inherit; }
+  .reel[hidden] { display: none; }
+  .reel__cover { position: relative; aspect-ratio: 9/16; max-height: 300px; width: 100%; background: #3a2c1f; border: 1px solid var(--line-dark); border-radius: 12px; }
+  .reel__n { position: absolute; top: .8rem; left: 1rem; font-size: 1.5rem; color: var(--heading-cream); font-weight: 500; }
+  .reel__tag { position: absolute; top: .9rem; right: .8rem; font-size: .6rem; background: #1a1410; color: #fff; padding: .15rem .45rem; border-radius: 4px; }
+  .reel__tag.yt { color: #ff6b4a; }
+  .reel__ph { position: absolute; bottom: .8rem; left: 1rem; font-size: .7rem; color: var(--muted-light); }
+  .reel__title { margin: .7rem 0 .2rem; color: var(--heading-cream); font-size: .9rem; font-weight: 600; }
+  .reel__meta { font-size: .75rem; color: var(--muted-light); }
+  .reel-filters { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .reel-filters button { font: inherit; font-size: .8rem; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--cream); cursor: pointer; }
+  .reel-filters button[aria-pressed="true"] { background: var(--heading-cream); color: var(--ink); }
+  @media (max-width: 1000px) { .reel-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .reel-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
