@@ -13,8 +13,6 @@ export const site = {
   arn: 'ARN-321706',
   arnValidTill: '13-Feb-2028',
   euin: '636921, 621698, 631114',
-  irdaiLicence: '[number]',
-  irdaiValidTill: '[dd-mmm-yyyy]',
   sifCert: 'NISM Series V-D certified (Valid till: 12-Oct-2029)',
   grievance: '[name, email]',
   social: {

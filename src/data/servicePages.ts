@@ -46,7 +46,7 @@ export const servicePages: ServicePage[] = [
     note: 'SGR Investments is an AMFI-registered Mutual Fund Distributor (ARN-321706, valid till 13-Feb-2028). Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. We distribute regular plans, in which our commission is paid by the AMC out of the scheme’s expense ratio. You can also invest in direct plans through the AMC at a lower expense ratio. Past performance may or may not be sustained in the future.',
     faqs: [
       { q: 'Can I start small?', a: 'Yes. Many schemes accept SIPs from a few hundred rupees a month. We help you start at an amount you can keep up, and step it up as your income grows.' },
-      { q: 'Do you charge me a fee?', a: 'No. We do not charge you a separate fee. The fund house pays us a commission out of the scheme’s expense ratio on regular plans. We tell you what that commission is before you invest, and it is listed on our Commercial Disclosures page.' },
+      { q: 'Do you charge me a fee?', a: 'No. We do not charge you a separate fee. The fund house pays us a commission out of the scheme’s expense ratio on regular plans. We tell you what that commission is before you invest.' },
       { q: 'What is a Specialised Investment Fund?', a: 'A SIF is a SEBI-regulated product that sits between mutual funds and portfolio management services. It can use strategies regular funds cannot, needs a higher minimum investment, and carries its own risks. We explain whether it makes sense for you before you consider one.' },
       { q: 'What happens when markets fall?', a: 'Your fund values will fall too, sometimes sharply. We call you, walk through your goal and timeline, and help you decide with the facts in front of you rather than in a panic. For long-term goals, stopping a SIP in a fall often hurts more than it helps.' },
     ],
@@ -78,7 +78,7 @@ export const servicePages: ServicePage[] = [
       { t: 'Disclose honestly', d: 'Pre-existing conditions and habits must be declared on the proposal form. Non-disclosure is the most common reason claims are rejected.' },
       { t: 'Read the policy wording', d: 'Waiting periods, exclusions and sub-limits differ by plan. We point them out, but the policy document is what counts.' },
     ],
-    note: 'IRDAI-licensed agent, licence no. [number], valid till [date]. Insurance is the subject matter of solicitation. Please pay premiums only to the insurer, by cheque or online in the insurer’s name.',
+    note: 'SGR Investments is IRDAI licensed. Insurance is the subject matter of solicitation. Please pay premiums only to the insurer, by cheque or online in the insurer’s name.',
     faqs: [
       { q: 'My employer already covers me. Do I need my own policy?', a: 'Usually, yes. Employer cover ends when you change jobs or retire, and the sum insured is often too small for a family. A personal policy bought while you are healthy also builds up waiting-period credit for later.' },
       { q: 'How much term cover is enough?', a: 'A common starting point is enough to replace your income for the years your family depends on you, plus any loans. We work it out with your actual income, loans and dependants, not a rule of thumb.' },

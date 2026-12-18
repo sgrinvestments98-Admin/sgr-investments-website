@@ -4,39 +4,21 @@ const toc = [
   { id: 'who', label: 'Who we are' }, { id: 'mf', label: 'Mutual funds' }, { id: 'ins', label: 'Insurance' },
   { id: 'other-products', label: 'Bonds, fixed deposits and REITs' }, { id: 'other', label: 'Other disclosures' },
 ];
-const amcs = [1, 2, 3];
 ---
 <LegalLayout title="Commercial Disclosures" eyebrow="Commercial disclosures" heading="How we are paid." crumb="Disclosures" toc={toc}>
-  <p slot="intro">We are paid by the companies whose products we distribute, not charged to you separately. This page lists what we earn. We will also tell you the commission on any product you are considering before you invest, on request.</p>
+  <p slot="intro">We are paid by the companies whose products we distribute, not charged to you separately. This page explains how that works. We will tell you the commission on any product you are considering before you invest, on request.</p>
 
   <h2 id="who">Who we are</h2>
-  <p>SGR Investments is an AMFI-registered Mutual Fund Distributor (ARN-321706, valid till 13-Feb-2028; EUIN 636921, 621698, 631114) and an IRDAI-licensed insurance agent (licence no. <span class="ph">[number]</span>, valid till <span class="ph">[date]</span>). We are a distributor of financial products, not a SEBI-registered Investment Adviser or Research Analyst.</p>
+  <p>SGR Investments is an AMFI-registered Mutual Fund Distributor (ARN-321706, valid till 13-Feb-2028; EUIN 636921, 621698, 631114) and IRDAI licensed for insurance. We are a distributor of financial products, not a SEBI-registered Investment Adviser or Research Analyst.</p>
 
   <h2 id="mf">Mutual funds</h2>
-  <p>Commission is paid by each AMC out of the scheme's expense ratio on regular plans. Direct plans have no distributor commission and are available from the AMC. This table is updated whenever an AMC's commission circular changes, and should match what you see in your half-yearly account statements.</p>
-  <table>
-    <thead><tr><th>AMC</th><th>Equity schemes: trail (% p.a.)</th><th>Debt schemes: trail (% p.a.)</th><th>Other / upfront</th><th>AMC disclosure</th></tr></thead>
-    <tbody>{amcs.map(() => <tr><td><span class="ph">[AMC name]</span></td><td><span class="ph">[fill]</span></td><td><span class="ph">[fill]</span></td><td><span class="ph">[fill]</span></td><td><span class="ph">[link]</span></td></tr>)}</tbody>
-  </table>
+  <p>Commission is paid by each AMC out of the scheme's expense ratio on regular plans. Direct plans have no distributor commission and are available from the AMC. The commission on each scheme you hold is also shown in your half-yearly account statements from the AMC or registrar.</p>
 
   <h2 id="ins">Insurance</h2>
-  <table>
-    <thead><tr><th>Insurer</th><th>Product type</th><th>First-year commission</th><th>Renewal commission</th></tr></thead>
-    <tbody>
-      <tr><td><span class="ph">[Insurer]</span></td><td>Health</td><td><span class="ph">[fill]</span></td><td><span class="ph">[fill]</span></td></tr>
-      <tr><td><span class="ph">[Insurer]</span></td><td>Term</td><td><span class="ph">[fill]</span></td><td><span class="ph">[fill]</span></td></tr>
-    </tbody>
-  </table>
+  <p>Insurers pay us a commission on the policies we arrange, within the limits IRDAI sets. Your premium goes directly to the insurer and does not change because you bought through us.</p>
 
   <h2 id="other-products">Bonds, fixed deposits and REITs</h2>
-  <table>
-    <thead><tr><th>Product</th><th>Issuer / platform</th><th>How SGR is paid</th><th>Amount</th></tr></thead>
-    <tbody>
-      <tr><td>Bonds</td><td><span class="ph">[name]</span></td><td><span class="ph">[commission or none]</span></td><td><span class="ph">[fill]</span></td></tr>
-      <tr><td>Corporate FDs</td><td><span class="ph">[issuer]</span></td><td><span class="ph">[commission]</span></td><td><span class="ph">[fill]</span></td></tr>
-      <tr><td>REITs</td><td><span class="ph">[broker]</span></td><td><span class="ph">[brokerage share or none]</span></td><td><span class="ph">[fill]</span></td></tr>
-    </tbody>
-  </table>
+  <p>Where we are paid for helping you with bonds, corporate deposits or REITs, the payment comes from the issuer, platform or broker. We will tell you whether we are paid, and how much, before you invest.</p>
 
   <h2 id="other">Other disclosures</h2>
   <ul>
