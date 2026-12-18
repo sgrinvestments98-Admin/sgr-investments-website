@@ -1,0 +1,27 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+const toc = ['Who we are','What we collect','Why we use it','Who we share it with','How long we keep it','Your rights','Security','Children','Cookies','Changes'].map((l, i) => ({ id: `s${i + 1}`, label: `${i + 1}. ${l}` }));
+---
+<LegalLayout title="Privacy Policy" eyebrow="Privacy policy" heading="How we look after your data." crumb="Privacy Policy" toc={toc}>
+  <p slot="intro">This policy explains what personal data we collect, why, who we share it with, and the rights you have under India's Digital Personal Data Protection Act, 2023.</p>
+  <h2 id="s1">1. Who we are</h2>
+  <p>SGR Investments (<span class="ph">[legal entity name]</span>), No-14, 1st Floor, Raksha Complex, TM Maistry Street, Vannanthurai, Thiruvanmiyur, Chennai 600042, is responsible for the personal data you give us through this website, by phone, by WhatsApp or in person.</p>
+  <h2 id="s2">2. What we collect</h2>
+  <p>Name, mobile number, email, city and your message when you fill in our contact form or write to us. If you become a client, we also collect KYC and account details needed by the AMC, insurer or issuer, such as PAN, address, bank details and nominee details. We collect basic analytics data (pages visited, device type) through cookies on this website.</p>
+  <h2 id="s3">3. Why we use it</h2>
+  <p>To respond to your enquiry, to onboard you and service your investments and policies, to meet legal and regulatory obligations (KYC, anti-money-laundering, record keeping), and to send you service updates. We send marketing messages only if you agree.</p>
+  <h2 id="s4">4. Who we share it with</h2>
+  <p>Only the AMCs, registrars, insurers, issuers, brokers, KYC agencies and technology providers needed to carry out what you asked for, and regulators when the law requires. We do not sell your data.</p>
+  <h2 id="s5">5. How long we keep it</h2>
+  <p>As long as you are a client and for the period the law requires after that, which is <span class="ph">[period]</span>. Enquiries that do not become business are deleted after 12 months.</p>
+  <h2 id="s6">6. Your rights</h2>
+  <p>You can ask us to show what we hold about you, correct or update it, delete it where the law allows, withdraw your consent, and name someone to exercise these rights for you. Write to <span class="ph">[grievance email]</span>. We will respond within <span class="ph">[timeline]</span>. If we cannot resolve your complaint, you may approach the Data Protection Board of India as the law provides.</p>
+  <h2 id="s7">7. Security</h2>
+  <p>We limit access to client data, use secure channels and keep records in <span class="ph">[describe storage]</span>. Please do not send PAN, Aadhaar or OTPs over open chat unless we have asked you to for a transaction, and never share an OTP or password with anyone, including us.</p>
+  <h2 id="s8">8. Children</h2>
+  <p>We do not knowingly collect data of anyone under 18 without a parent or guardian's consent. Investments for minors are made through the guardian.</p>
+  <h2 id="s9">9. Cookies</h2>
+  <p>Our site uses cookies for analytics. You can accept or decline them on the cookie banner and change your choice any time.</p>
+  <h2 id="s10">10. Changes</h2>
+  <p>We will update this page when our practices change and show the date at the top.</p>
+</LegalLayout>

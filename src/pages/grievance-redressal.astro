@@ -1,0 +1,31 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+const toc = [{ id: 'raise', label: 'How to raise a complaint' }, { id: 'charter', label: 'Investor charter' }, { id: 'links', label: 'Useful links' }];
+const charter = [
+  { t: 'What we do', d: 'Help you choose and buy products from the companies we are authorised to distribute for, complete your paperwork, and give you ongoing service.' },
+  { t: 'What we do not do', d: 'We do not guarantee returns, accept cash, take payments in our own name, or give fee-based investment advice.' },
+  { t: 'What you can expect', d: 'Clear information on risks and costs, our commission on request, a written acknowledgement of your complaints, and respect for your data.' },
+  { t: 'What we ask of you', d: 'Accurate information, reading the scheme or policy documents, never sharing OTPs, passwords or card details with anyone, and telling us promptly if your details change.' },
+  { t: 'Your right to choose', d: 'You may invest directly with an AMC or insurer instead of through us.' },
+];
+---
+<LegalLayout title="Grievance Redressal" eyebrow="Grievance redressal" heading="Something went wrong? Tell us first." crumb="Grievance Redressal" toc={toc}>
+  <p slot="intro">We want to hear about any problem with our service. Here is how to raise it, what we will do, and where to go if you are not satisfied.</p>
+
+  <h2 id="raise">How to raise a complaint</h2>
+  <div class="box step"><span class="step-n">1</span><div><h3>Write or call us</h3><p>Grievance contact: <span class="ph">[Name]</span>, <span class="ph">[phone]</span>, <span class="ph">[email]</span>. We will acknowledge your complaint within <span class="ph">[2]</span> working days and aim to resolve it within <span class="ph">[15]</span> days.</p></div></div>
+  <div class="box step"><span class="step-n">2</span><div><h3>Escalate to the product provider</h3><p>For mutual funds, contact the AMC or its registrar (CAMS or KFintech). For insurance, contact the insurer's grievance cell.</p></div></div>
+  <div class="box step"><span class="step-n">3</span><div><h3>Use the regulator's channels</h3><p>Mutual funds and securities: SEBI SCORES (scores.sebi.gov.in) and SMART ODR (smartodr.in). Insurance: IRDAI's Bima Bharosa portal, and the Insurance Ombudsman for unresolved complaints. Corporate FDs: the issuer's grievance officer; for NBFC deposits, the RBI complaint portal.</p></div></div>
+
+  <h2 id="charter">Investor charter</h2>
+  {charter.map(c => <div class="box"><h3>{c.t}</h3><p>{c.d}</p></div>)}
+
+  <h2 id="links">Useful links</h2>
+  <ul>
+    <li><a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES Portal</a></li>
+    <li><a href="https://smartodr.in/" target="_blank" rel="noopener">SMART ODR (Online Dispute Resolution)</a></li>
+    <li><a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener">IRDAI Bima Bharosa</a></li>
+    <li><a href="https://cms.rbi.org.in/" target="_blank" rel="noopener">RBI Complaint Management System</a></li>
+  </ul>
+  <p>Links and helplines are checked against each regulator's current site before publishing, because portals and numbers change.</p>
+</LegalLayout>

@@ -1,0 +1,25 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+const toc = ['Purpose of this website','Not investment advice','Market and product risk','Accuracy','Third-party links','Intellectual property','Limits of liability','Governing law','Contact'].map((l, i) => ({ id: `s${i + 1}`, label: `${i + 1}. ${l}` }));
+---
+<LegalLayout title="Terms of Use" eyebrow="Terms of use" heading="The terms for using this website." crumb="Terms of Use" toc={toc}>
+  <p slot="intro">Please read these terms before using the website. By using it, you agree to them.</p>
+  <h2 id="s1">1. Purpose of this website</h2>
+  <p>This website gives general information about products SGR Investments distributes. It is not an offer to sell or a solicitation in any place where that would be unlawful.</p>
+  <h2 id="s2">2. Not investment advice</h2>
+  <p>Content on this site, including articles and social posts, is for information and education. It is not personalised investment advice. SGR Investments is not a SEBI-registered Investment Adviser or Research Analyst.</p>
+  <h2 id="s3">3. Market and product risk</h2>
+  <p>Mutual funds, bonds, REITs and corporate deposits are subject to risk, including loss of principal. Returns are not guaranteed. Read the scheme, offer or policy documents before investing.</p>
+  <h2 id="s4">4. Accuracy</h2>
+  <p>We try to keep information current, but rates, NAVs, commissions and regulations change. Check the AMC, insurer or issuer's own documents before you act.</p>
+  <h2 id="s5">5. Third-party links</h2>
+  <p>Links to AMC, insurer, regulator or portfolio-platform sites are for convenience. We do not control their content or security. "My Portfolio" opens a partner platform run by <span class="ph">[platform name]</span>.</p>
+  <h2 id="s6">6. Intellectual property</h2>
+  <p>Content and design on this site belong to SGR Investments. Do not copy or reuse them without our written consent.</p>
+  <h2 id="s7">7. Limits of liability</h2>
+  <p>To the extent the law allows, SGR Investments is not liable for losses arising from decisions made only on the basis of this website.</p>
+  <h2 id="s8">8. Governing law</h2>
+  <p>These terms are governed by Indian law, and the courts at Chennai have jurisdiction.</p>
+  <h2 id="s9">9. Contact</h2>
+  <p>Questions about these terms: <a href="mailto:sgrinvestments@outlook.com">sgrinvestments@outlook.com</a>.</p>
+</LegalLayout>

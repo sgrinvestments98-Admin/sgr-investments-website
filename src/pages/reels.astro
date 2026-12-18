@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GoldArt from '../components/GoldArt.astro';
+import ReelGrid from '../components/ReelGrid.astro';
+import SocialCards from '../components/SocialCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Reels" description="Balaji’s ten most-watched one-minute explainers on SIPs, tax, insurance and staying calm in a falling market.">
+  <PageHero eyebrow="Reels" title="Money, explained in a minute." crumbs={[{ label: 'Reels' }]}>
+    <p>Balaji's ten most-watched explainers on SIPs, tax, insurance and staying calm in a falling market. Watch one, then ask us how it applies to you.</p>
+    <GoldArt slot="art" label="Gold play button" />
+  </PageHero>
+  <section class="section section--dark">
+    <div class="container">
+      <span class="eyebrow">Balaji's top 10</span>
+      <ReelGrid filters>
+        <h2 slot="head">The ones people share most</h2>
+      </ReelGrid>
+    </div>
+  </section>
+  <section class="section section--cream">
+    <div class="container">
+      <span class="eyebrow">Follow along</span>
+      <h2>Wherever you watch</h2>
+      <div style="margin-top:2rem"><SocialCards full light /></div>
+      <p class="fine">Social media content is general education and not personalised investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</p>
+    </div>
+  </section>
+  <CtaBand title="Saw something that fits you?" text="Send us the reel on WhatsApp and we will tell you how it applies to your situation, before you act on it." />
+</Base>
+<style>
+  .fine { font-size: .75rem; color: var(--muted-dark); margin-top: 1.2rem; }
+</style>

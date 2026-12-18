@@ -1,0 +1,116 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GoldArt from '../components/GoldArt.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site';
+import { servicePages, type ServicePage } from '../data/servicePages';
+import { ph } from '../lib/ph';
+interface Props { page: ServicePage; }
+const { page } = Astro.props;
+const others = servicePages.filter(p => p.slug !== page.slug);
+---
+<Base title={page.title} description={page.intro.replace(/\[[^\]]+\]/g, '').slice(0, 155)}>
+  <PageHero eyebrow={page.eyebrow} title={page.heading} crumbs={[{ label: 'Services', href: '/services' }, { label: page.title }]}>
+    <p set:html={ph(page.intro)} />
+    <Fragment slot="actions">
+      <a class="btn btn--cream" href="/#plan">Talk to us about this <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={waLink(`Hi SGR Investments, I would like to know more about ${page.title}.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+    </Fragment>
+    <GoldArt slot="art" label={page.art} />
+  </PageHero>
+
+  <section class="section section--cream">
+    <div class="container">
+      <span class="eyebrow">What we help with</span>
+      <h2>Where we come in</h2>
+      <ul class="helps">
+        {page.helps.map(h => <li><Icon name="check" /><span set:html={ph(h)} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2>From first call to follow-up</h2>
+      <div class="grid grid-4 steps">
+        {page.steps.map((s, i) => (
+          <div class="card--dark">
+            <span class="num">0{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p set:html={ph(s.d)} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <span class="eyebrow">Good to know</span>
+      <h2>{page.goodToKnowTitle}</h2>
+      <div class="grid grid-3 gtk">
+        {page.goodToKnow.map(g => <div class="card"><h3>{g.t}</h3><p>{g.d}</p></div>)}
+      </div>
+      <div class="reg-note">
+        <span class="eyebrow">Regulatory note</span>
+        <p set:html={ph(page.note)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark faq-section">
+    <div class="container">
+      <span class="eyebrow">Questions</span>
+      <h2>Asked often</h2>
+      <div class="faqs">
+        {page.faqs.map(f => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="others">
+    <div class="container">
+      <span class="eyebrow eyebrow--muted">Other services</span>
+      <div class="grid grid-4">
+        {others.map(o => <a class="other" href={`/${o.slug}`}>{o.title} <Icon name="arrow" /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .helps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
+  .helps li { display: flex; gap: .7rem; font-size: .92rem; color: #4a3d32; }
+  .helps :global(svg) { color: var(--orange); flex: none; margin-top: .3rem; }
+  .steps { margin-top: 2rem; }
+  .steps h3 { font-size: 1rem; }
+  .steps p { font-size: .84rem; }
+  .num { color: var(--orange); font-size: 1.8rem; font-weight: 500; display: block; margin-bottom: .6rem; }
+  .gtk { margin-top: 2rem; }
+  .gtk h3 { font-size: 1rem; }
+  .gtk p { font-size: .84rem; color: var(--muted-dark); margin: 0; }
+  .reg-note { margin-top: 1.5rem; border: 1px solid #e9b675; background: #fdf6ea; border-radius: var(--radius); padding: 1.4rem 1.6rem; }
+  .reg-note .eyebrow { margin-bottom: .5rem; }
+  .reg-note p { margin: 0; font-size: .88rem; }
+  .faqs { margin-top: 2rem; border-top: 1px solid var(--line-dark); }
+  details { border-bottom: 1px solid var(--line-dark); }
+  summary { cursor: pointer; padding: 1.2rem 0; color: var(--heading-cream); font-weight: 600; list-style: none; display: flex; gap: .8rem; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; border-left: 7px solid var(--orange); border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform .15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details p { padding: 0 0 1.2rem 1.4rem; max-width: 70ch; margin: 0; font-size: .92rem; }
+  .others { background: #1f1711; padding: 2.5rem 0 3rem; }
+  .eyebrow--muted { color: var(--muted-light); }
+  .other { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line-dark); border-radius: 8px; padding: .9rem 1rem; color: var(--cream); text-decoration: none; font-size: .88rem; }
+  .other:hover { border-color: var(--orange); }
+  @media (max-width: 700px) { .helps { grid-template-columns: 1fr; } }
+</style>

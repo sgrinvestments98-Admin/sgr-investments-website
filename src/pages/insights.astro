@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GoldArt from '../components/GoldArt.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site';
+const articles = [
+  { tag: 'SIPs', title: 'Why your SIP date matters less than you think', mins: 4 },
+  { tag: 'Insurance', title: 'Waiting periods in health insurance, explained', mins: 5 },
+  { tag: 'Bonds & FDs', title: 'Bonds or corporate FDs: which suits regular income?', mins: 6 },
+  { tag: 'REITs', title: 'What a REIT pays you, and how it is taxed', mins: 5 },
+  { tag: 'Mutual funds', title: 'Regular and direct plans: what the difference costs', mins: 4 },
+  { tag: 'Markets', title: 'Markets are falling. Should you stop your SIP?', mins: 3 },
+];
+---
+<Base title="Insights" description="Plain-language notes on mutual funds, insurance, bonds and markets from SGR Investments, Chennai.">
+  <PageHero eyebrow="Insights" title="Short reads for long-term investors." crumbs={[{ label: 'Insights' }]}>
+    <p>Plain-language notes on mutual funds, insurance, bonds and markets, written so you can make your own decisions with more confidence.</p>
+    <GoldArt slot="art" label="Gold books" />
+  </PageHero>
+
+  <section class="section section--dark">
+    <div class="container feature">
+      <div class="feature__img"><span>[Feature image]</span></div>
+      <div>
+        <span class="eyebrow">Monthly market note · <span class="ph">[Month Year]</span></span>
+        <h2><span class="ph">[This month in one page: what moved, and what it means for a long-term investor]</span></h2>
+        <p>A short, plain-language summary of the month, written for clients who do not follow the markets every day.</p>
+        <a href="#" class="link">Read the note →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <span class="eyebrow">Latest</span>
+      <h2>Explainers</h2>
+      <div class="grid grid-3 articles">
+        {articles.map(a => (
+          <a class="article" href="#">
+            <div class="article__img"><span>[Article image]</span></div>
+            <span class="article__tag">{a.tag}</span>
+            <h3>{a.title}</h3>
+            <p>{a.mins} min read · <span class="ph">[date]</span></p>
+          </a>
+        ))}
+      </div>
+      <p class="fine">Articles are for information and education only and are not personalised investment advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance may or may not be sustained in the future.</p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container note-cta">
+      <div>
+        <span class="eyebrow">Monthly note</span>
+        <h2>Get the monthly note on WhatsApp</h2>
+        <p>One message a month. No tips, no product pushes. Stop any time.</p>
+      </div>
+      <a class="btn btn--green" href={waLink('Hi SGR Investments, please add me to the monthly note on WhatsApp.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Join on WhatsApp</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .feature__img, .article__img { border-radius: 14px; display: grid; place-items: center; font-size: .75rem; }
+  .feature__img { aspect-ratio: 16/10; background: #3a2c1f; border: 1px solid var(--line-dark); }
+  .feature h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+  .link { color: var(--orange); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .articles { margin-top: 2rem; gap: 2rem 1.25rem; }
+  .article { text-decoration: none; color: inherit; }
+  .article__img { aspect-ratio: 16/10; background: #e8dcc6; color: var(--muted-dark); margin-bottom: 1rem; }
+  .article__tag { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+  .article h3 { font-size: 1.05rem; margin: .3rem 0; }
+  .article:hover h3 { color: var(--orange-deep); }
+  .article p { font-size: .75rem; color: var(--muted-dark); }
+  .fine { font-size: .72rem; color: var(--muted-dark); margin-top: 2rem; }
+  .note-cta { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  @media (max-width: 820px) { .feature { grid-template-columns: 1fr; } }
+</style>

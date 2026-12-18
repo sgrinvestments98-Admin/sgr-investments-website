@@ -1,0 +1,9 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { servicePages } from '../data/servicePages';
+export function getStaticPaths() {
+  return servicePages.map(page => ({ params: { service: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<ServiceLayout page={page} />

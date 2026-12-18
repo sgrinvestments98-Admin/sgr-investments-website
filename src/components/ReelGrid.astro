@@ -5,11 +5,12 @@ const { count = 10, filters = false } = Astro.props;
 const list = reels.slice(0, count);
 ---
 {filters && (
+  <div class="reel-head"><slot name="head" />
   <div class="reel-filters" role="group" aria-label="Filter reels">
     {['all', 'sips', 'tax', 'insurance', 'markets'].map((f, i) => (
       <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f === 'all' ? 'All' : f === 'sips' ? 'SIPs' : f[0].toUpperCase() + f.slice(1)}</button>
     ))}
-  </div>
+  </div></div>
 )}
 <div class="reel-grid">
   {list.map(r => (
@@ -46,6 +47,8 @@ const list = reels.slice(0, count);
   .reel__ph { position: absolute; bottom: .8rem; left: 1rem; font-size: .7rem; color: var(--muted-light); }
   .reel__title { margin: .7rem 0 .2rem; color: var(--heading-cream); font-size: .9rem; font-weight: 600; }
   .reel__meta { font-size: .75rem; color: var(--muted-light); }
+  .reel-head { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .reel-head :global(h2) { margin: 0; }
   .reel-filters { display: flex; gap: .5rem; flex-wrap: wrap; }
   .reel-filters button { font: inherit; font-size: .8rem; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--cream); cursor: pointer; }
   .reel-filters button[aria-pressed="true"] { background: var(--heading-cream); color: var(--ink); }
