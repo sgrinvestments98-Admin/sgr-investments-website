@@ -9,11 +9,11 @@ const year = new Date().getFullYear();
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <Logo />
-        <address>
-          {site.legalName}<br />
-          {site.address}<br />
-          {site.phones.map((p, i) => <>{i > 0 && ' · '}<a href={p.href}>{p.label}</a></>)}<br />
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+        <address class="contact-block">
+          <p class="contact-block__name">{site.legalName}</p>
+          <p class="contact-row"><Icon name="pin" /><span>No-14, 1st Floor, Raksha Complex,<br />TM Maistry Street, Vannanthurai,<br />Thiruvanmiyur, Chennai 600042</span></p>
+          <p class="contact-row"><Icon name="phone" /><span>{site.phones.map(p => <a href={p.href}>{p.label}</a>)}</span></p>
+          <p class="contact-row"><Icon name="mail" /><span><a href={`mailto:${site.email}`}>{site.email}</a></span></p>
         </address>
       </div>
       <div>
@@ -65,7 +65,12 @@ const year = new Date().getFullYear();
   .site-footer h4 { color: #fff; font-size: .9rem; margin-bottom: 1rem; }
   .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   .social a { display: inline-flex; align-items: center; gap: .5rem; }
-  address { font-style: normal; margin-top: 1.2rem; line-height: 1.7; }
+  .contact-block { font-style: normal; margin-top: 1.4rem; line-height: 1.6; display: grid; gap: .8rem; }
+  .contact-block p { margin: 0; }
+  .contact-block__name { color: #fff; font-weight: 600; letter-spacing: .04em; }
+  .contact-row { display: grid; grid-template-columns: 16px 1fr; gap: .7rem; align-items: start; }
+  .contact-row :global(svg) { margin-top: .25rem; color: var(--orange); }
+  .contact-row span { display: flex; flex-direction: column; }
   .muted { opacity: .7; }
   .regs { margin-top: 3rem; border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.6rem 1.8rem; background: rgba(255,255,255,.02); }
   .regs__title { text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; color: #fff; margin-bottom: 1.2rem; }
