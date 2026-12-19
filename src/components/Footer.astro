@@ -41,9 +41,28 @@ const year = new Date().getFullYear();
 
     <div class="regs">
       <p class="regs__title">Regulatory registrations</p>
-      <p><strong>Mutual Fund Distribution:</strong> SGR Investments is registered with the Association of Mutual Funds in India (AMFI) as a Mutual Fund Distributor. <strong>{site.arn}</strong> (Valid till: {site.arnValidTill}) · <strong>EUIN:</strong> {site.euin}</p>
-      <p><strong>Insurance Distribution:</strong> IRDAI-licensed insurance agent</p>
-      <p><strong>Specialised Investment Funds (SIF):</strong> {site.sifCert}</p>
+      <div class="regs__grid">
+        <div class="reg">
+          <p class="reg__label">Mutual Fund Distribution</p>
+          <p class="reg__value">AMFI-registered Mutual Fund Distributor</p>
+          <dl>
+            <dt>ARN</dt><dd>{site.arn}</dd>
+            <dt>Valid till</dt><dd>{site.arnValidTill}</dd>
+            <dt>EUIN</dt><dd>{site.euin}</dd>
+          </dl>
+        </div>
+        <div class="reg">
+          <p class="reg__label">Insurance Distribution</p>
+          <p class="reg__value">IRDAI Licensed insurance agent</p>
+        </div>
+        <div class="reg">
+          <p class="reg__label">Specialised Investment Funds (SIF)</p>
+          <p class="reg__value">NISM Series V-D certified</p>
+          <dl>
+            <dt>Valid till</dt><dd>12-Oct-2029</dd>
+          </dl>
+        </div>
+      </div>
     </div>
 
     <p class="disclaimer"><strong>Standard Risk Disclaimer:</strong> Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance may or may not be sustained in the future. Insurance is the subject matter of solicitation. Bonds, corporate fixed deposits and REITs carry credit, interest-rate and liquidity risk and are not guaranteed by SGR Investments. SGR Investments is a distributor of financial products, not a SEBI-registered Investment Adviser or Research Analyst. We earn commission from AMCs, insurers and issuers; direct plans are available from the AMCs without distributor commission. Please make payments only in favour of the scheme, insurer or issuer, never in cash.</p>
@@ -74,8 +93,15 @@ const year = new Date().getFullYear();
   .muted { opacity: .7; }
   .regs { margin-top: 3rem; border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.6rem 1.8rem; background: rgba(255,255,255,.02); }
   .regs__title { text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; color: #fff; margin-bottom: 1.2rem; }
-  .regs p:not(.regs__title) { margin-bottom: .6rem; }
-  .regs strong { color: #fff; }
+  .regs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .reg { border-left: 2px solid var(--orange); padding-left: 1rem; }
+  .reg p { margin: 0; }
+  .reg__label { color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: .3rem !important; }
+  .reg__value { margin-bottom: .6rem !important; }
+  .reg dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0; font-size: .82rem; }
+  .reg dt { color: var(--muted-light); opacity: .75; }
+  .reg dd { margin: 0; color: #fff; }
+  @media (max-width: 760px) { .regs__grid { grid-template-columns: 1fr; } }
   .disclaimer { margin-top: 2rem; font-size: .78rem; line-height: 1.7; }
   .disclaimer strong { color: #fff; }
   .footer-links { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .8rem; }
