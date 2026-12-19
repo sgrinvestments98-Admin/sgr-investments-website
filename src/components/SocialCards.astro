@@ -5,7 +5,7 @@ interface Props { full?: boolean; light?: boolean; }
 const { full = false, light = false } = Astro.props;
 const cards = [
   { icon: 'instagram', name: 'Instagram', handle: '@budgetbuddybalaji_', stat: '34K followers', note: 'Short reels on SIPs, tax and insurance, a minute each.', href: site.social.instagram, ph: false },
-  { icon: 'youtube', name: 'YouTube', handle: '@budgetbuddybalaji', stat: '[Subscribers]', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: true },
+  { icon: 'youtube', name: 'YouTube', handle: '@budgetbuddybalaji', stat: '3.6K subscribers', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: false },
   { icon: 'facebook', name: 'Facebook', handle: '', stat: '22K followers', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: false },
   ...(full ? [
     { icon: 'linkedin', name: 'LinkedIn', handle: 'Balaji G', stat: '[Connections]', note: 'Notes for working professionals.', href: '#', ph: true },
