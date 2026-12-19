@@ -6,7 +6,7 @@ const { full = false, light = false } = Astro.props;
 const cards = [
   { icon: 'instagram', name: 'Instagram', handle: '@budgetbuddybalaji_', stat: '34K followers', note: 'Short reels on SIPs, tax and insurance, a minute each.', href: site.social.instagram, ph: false },
   { icon: 'youtube', name: 'YouTube', handle: '@budgetbuddybalaji', stat: '[Subscribers]', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: true },
-  { icon: 'facebook', name: 'Facebook', handle: 'Balaji G', stat: '22K followers', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: false },
+  { icon: 'facebook', name: 'Facebook', handle: '', stat: '22K followers', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: false },
   ...(full ? [
     { icon: 'linkedin', name: 'LinkedIn', handle: 'Balaji G', stat: '[Connections]', note: 'Notes for working professionals.', href: '#', ph: true },
     { icon: 'x', name: 'X', handle: '@BalajiG88632262', stat: '[Followers]', note: 'Quick takes on market news.', href: '#', ph: true },
@@ -17,7 +17,7 @@ const cards = [
   {cards.map(c => (
     <div class="social-card">
       <p class="social-card__name"><Icon name={c.icon} /> {c.name}</p>
-      <p class="social-card__handle">{c.handle}</p>
+      {c.handle && <p class="social-card__handle">{c.handle}</p>}
       <p class="social-card__stat">{c.ph ? <span class="ph">{c.stat}</span> : c.stat}</p>
       <p class="social-card__note">{c.note}</p>
       <a href={c.href} target="_blank" rel="noopener">Follow →</a>
