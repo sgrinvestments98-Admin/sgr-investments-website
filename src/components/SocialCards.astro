@@ -8,8 +8,8 @@ const cards = [
   { icon: 'youtube', name: 'YouTube', handle: '@budgetbuddybalaji', stat: '3.6K subscribers', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: false },
   { icon: 'facebook', name: 'Facebook', handle: '', stat: '22K followers', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: false },
   ...(full ? [
-    { icon: 'linkedin', name: 'LinkedIn', handle: 'Balaji G', stat: '[Connections]', note: 'Notes for working professionals.', href: '#', ph: true },
-    { icon: 'x', name: 'X', handle: '@BalajiG88632262', stat: '[Followers]', note: 'Quick takes on market news.', href: '#', ph: true },
+    { icon: 'linkedin', name: 'LinkedIn', handle: 'Balaji G', stat: '', note: 'Notes for working professionals.', href: site.social.linkedin, ph: false },
+    { icon: 'x', name: 'X', handle: '@BalajiG88632262', stat: '', note: 'Quick takes on market news.', href: site.social.x, ph: false },
   ] : []),
 ] as const;
 ---
@@ -18,7 +18,7 @@ const cards = [
     <div class="social-card">
       <p class="social-card__name"><Icon name={c.icon} /> {c.name}</p>
       {c.handle && <p class="social-card__handle">{c.handle}</p>}
-      <p class="social-card__stat">{c.ph ? <span class="ph">{c.stat}</span> : c.stat}</p>
+      {c.stat && <p class="social-card__stat">{c.ph ? <span class="ph">{c.stat}</span> : c.stat}</p>}
       <p class="social-card__note">{c.note}</p>
       <a href={c.href} target="_blank" rel="noopener">Follow →</a>
     </div>

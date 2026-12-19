@@ -23,6 +23,8 @@ export const site = {
     instagram: 'https://www.instagram.com/budgetbuddybalaji_/',
     youtube: 'https://www.youtube.com/@budgetbuddybalaji',
     facebook: 'https://www.facebook.com/share/19AmbcVfrw/',
+    linkedin: 'https://www.linkedin.com/in/balaji-g-273478171',
+    x: 'https://x.com/balajig88632262',
   },
 };
 
