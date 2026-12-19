@@ -17,8 +17,8 @@ const help = [
 ];
 
 const testimonials = [
-  { quote: 'Personal tailor made advices to suit individual requirements and follow up services is the USP of Govindarajan’s financial advisory services.', who: 'Rajendran MD', role: '[city / occupation]' },
-  { quote: 'His approach is not just introducing the product to the customer and selling it, but the end to end hands on service he offers.', who: 'Sudharshan', role: '[city / occupation]' },
+  { quote: 'Personal tailor made advices to suit individual requirements and follow up services is the USP of Govindarajan’s financial advisory services.', who: 'Rajendran MD', role: 'Retired Manager, State Trading Corporation (STC)' },
+  { quote: 'His approach is not just introducing the product to the customer and selling it, but the end to end hands on service he offers.', who: 'Sudharshan', role: 'Behindwoods' },
   { quote: '[Third testimonial with written consent, ideally a younger client who found Balaji on Instagram]', who: '[Name', role: 'city / occupation]', ph: true },
 ];
 ---
@@ -160,7 +160,7 @@ const testimonials = [
         {testimonials.map(t => (
           <figure class:list={['card', 'quote', { 'quote--ph': t.ph }]}>
             <blockquote>{t.ph ? <span class="ph">{t.quote}</span> : `“${t.quote}”`}</blockquote>
-            <figcaption><strong>{t.who}</strong> · <span class="ph">{t.role}</span></figcaption>
+            <figcaption><strong>{t.who}</strong> · {t.ph ? <span class="ph">{t.role}</span> : t.role}</figcaption>
           </figure>
         ))}
       </div>
