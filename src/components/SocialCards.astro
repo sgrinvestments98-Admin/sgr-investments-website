@@ -4,9 +4,9 @@ import { site } from '../data/site';
 interface Props { full?: boolean; light?: boolean; }
 const { full = false, light = false } = Astro.props;
 const cards = [
-  { icon: 'instagram', name: 'Instagram', handle: '@budgetbuddybalaji_', stat: '28.1K followers', note: 'Short reels on SIPs, tax and insurance, a minute each.', href: site.social.instagram, ph: false },
-  { icon: 'youtube', name: 'YouTube', handle: '[Channel name]', stat: '[Subscribers]', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: true },
-  { icon: 'facebook', name: 'Facebook', handle: '[Page name]', stat: '[Followers]', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: true },
+  { icon: 'instagram', name: 'Instagram', handle: '@budgetbuddybalaji_', stat: '34K followers', note: 'Short reels on SIPs, tax and insurance, a minute each.', href: site.social.instagram, ph: false },
+  { icon: 'youtube', name: 'YouTube', handle: '@budgetbuddybalaji', stat: '[Subscribers]', note: 'Longer explainers and market updates.', href: site.social.youtube, ph: true },
+  { icon: 'facebook', name: 'Facebook', handle: 'Balaji G', stat: '22K followers', note: 'Updates, live sessions and community questions.', href: site.social.facebook, ph: false },
   ...(full ? [
     { icon: 'linkedin', name: 'LinkedIn', handle: 'Balaji G', stat: '[Connections]', note: 'Notes for working professionals.', href: '#', ph: true },
     { icon: 'x', name: 'X', handle: '@BalajiG88632262', stat: '[Followers]', note: 'Quick takes on market news.', href: '#', ph: true },

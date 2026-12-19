@@ -21,8 +21,8 @@ export const site = {
   sifCert: 'NISM Series V-D certified (Valid till: 12-Oct-2029)',
   social: {
     instagram: 'https://www.instagram.com/budgetbuddybalaji_/',
-    youtube: '#', // [channel URL]
-    facebook: '#', // [page URL]
+    youtube: 'https://www.youtube.com/@budgetbuddybalaji',
+    facebook: 'https://www.facebook.com/share/19AmbcVfrw/',
   },
 };
 
