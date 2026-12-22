@@ -21,14 +21,20 @@ const testimonials = [
   { quote: 'His approach is not just introducing the product to the customer and selling it, but the end to end hands on service he offers.', who: 'Sudharshan', role: 'Behindwoods' },
   { quote: 'I started following Balaji on Instagram for his simple money tips. When I finally reached out, he explained everything patiently, set up my SIPs and health cover around my goals, and still checks in with me regularly.', who: 'Hemalekha', role: 'HR, Accenture' },
 ];
+const stars = [[780,150,.5,0],[1340,120,.35,-1.3],[1250,640,.4,-2.6],[700,520,.28,-3.1],[1100,300,.3,-0.8]];
+const dust = [[34,19,7.6,4.8,.74],[12,1,9.4,11,1.32],[11,14,10.1,4.3,1.3],[17,16,8.3,11.1,1.35],[37,17,8.2,3.7,1.16],[51,5,12.1,4,.95],[35,11,8.5,3.4,1.45],[74,19,7,3.5,1.23],[43,32,8.2,5.1,.86],[61,10,8.4,3.1,1.32],[14,2,9.8,12,1.07],[86,30,11.2,1.7,1.21],[12,26,12.5,7.6,1],[27,22,9.6,7.1,1.17],[29,20,7.6,.7,.81],[78,39,12.2,1.5,1.44]];
 ---
 <Base title="Home">
   <!-- Hero -->
   <section class="hero">
+    <svg class="hero__rays" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><linearGradient id="rayg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".2"/><stop offset="1" stop-color="#FFF1CF" stop-opacity="0"/></linearGradient></defs><polygon points="1040,0 1180,0 840,900 640,900" fill="url(#rayg)"/><polygon points="1220,0 1280,0 1020,900 940,900" fill="url(#rayg)"/><polygon points="920,0 980,0 560,900 470,900" fill="url(#rayg)" opacity=".6"/></svg>
+    <svg class="hero__stars" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      {stars.map(([x, y, sc, dl]) => <path class="star" style={`animation-delay:${dl}s`} transform={`translate(${x} ${y}) scale(${sc})`} d="M0 -28 L6 -6 L28 0 L6 6 L0 28 L-6 6 L-28 0 L-6 -6 Z" fill="#FFF4D8" />)}
+    </svg>
     <div class="container hero__inner">
-      <div>
-        <span class="eyebrow">Since 1998 · Thiruvanmiyur, Chennai</span>
-        <h1>Bull or bear, we stay the course with you.</h1>
+      <div class="hero__copy">
+        <span class="hero__eyebrow">Since 1998 · Thiruvanmiyur, Chennai</span>
+        <h1>Bull or bear,<br /><span>we stay the course</span><br />with you.</h1>
         <p class="hero__lead">Serving since 1998. Mutual funds, insurance, bonds and deposits, with personalised guidance for your goals, every cost shown upfront, and follow-up for years.</p>
         <div class="hero__actions">
           <a class="btn btn--cream" href="#plan">Get a plan for your goal <Icon name="arrow" /></a>
@@ -38,6 +44,7 @@ const testimonials = [
       <div class="hero__media">
         <!-- Swap for: <video autoplay muted loop playsinline poster="/art/bull-bear.jpg" src="/art/bull-bear.mp4"></video> -->
         <img class="hero__img" src="/art/bull-bear.jpg" width="880" height="468" alt="A gold bull and a gold bear facing each other" fetchpriority="high" />
+        {dust.map(([l, b, d, dl, sc]) => <span class="dust" aria-hidden="true" style={`left:${l}%;bottom:${b}%;animation-duration:${d}s;animation-delay:-${dl}s;--s:${sc}`}></span>)}
       </div>
     </div>
   </section>
@@ -170,17 +177,32 @@ const testimonials = [
 
 <style>
   .hero {
-    color: var(--cream);
+    position: relative; overflow: hidden; isolation: isolate; color: var(--cream);
     background:
-      repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 90px, rgba(255,235,200,.035) 90px 150px),
-      radial-gradient(ellipse at 75% 40%, rgba(226,184,102,.2), transparent 55%),
-      linear-gradient(180deg, #1a130e, #20170f);
-    padding: 4rem 0 4.5rem;
+      radial-gradient(ellipse 40% 75% at 72% 0%, rgba(222,168,98,.2), rgba(222,168,98,0) 70%),
+      radial-gradient(ellipse 70% 75% at 72% 62%, #2A1B10 0%, #140C07 55%, #0B0603 100%);
+    padding: 4rem 0 5.5rem;
   }
-  .hero__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
-  .hero h1 { color: var(--heading-cream); font-size: clamp(2.6rem, 5.4vw, 4.6rem); max-width: 11ch; }
-  .hero__lead { color: #e8dccb; max-width: 46ch; }
-  .hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .hero__rays, .hero__stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+  .hero__rays { animation: shimmer 6s ease-in-out infinite; }
+  .hero__stars .star { transform-box: fill-box; transform-origin: center; animation: twinkle 4s ease-in-out infinite; }
+  .hero__inner { display: grid; grid-template-columns: 1.05fr 1.2fr; gap: 2rem; align-items: center; }
+  .hero__copy { display: flex; flex-direction: column; gap: 1.5rem; }
+  .hero__eyebrow { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: #CDB892; }
+  .hero h1 { margin: 0; color: #F4D9A0; font-size: clamp(2.6rem, 4.5vw, 4.3rem); line-height: 1; }
+  .hero h1 span { color: #F3EFE6; }
+  .hero__media { position: relative; }
+  .hero__img { display: block; width: 112%; margin-left: -6%; height: auto; mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 40%, transparent 92%);
+            mask-image: radial-gradient(ellipse 58% 52% at 50% 50%, #000 40%, transparent 92%); }
+  .dust { position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; transform: scale(var(--s));
+    background: radial-gradient(circle, #FFE9B8 0, rgba(244,200,120,.6) 40%, rgba(244,200,120,0) 70%); animation: rise linear infinite; }
+  @keyframes rise { 0% { translate: 0 0; opacity: 0 } 15% { opacity: .9 } 100% { translate: 0 -260px; opacity: 0 } }
+  @keyframes shimmer { 0%,100% { opacity: .45 } 50% { opacity: 1 } }
+  @keyframes twinkle { 0%,100% { transform: scale(.6) rotate(0); opacity: .35 } 50% { transform: scale(1.15) rotate(45deg); opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { .hero__rays, .hero__stars .star, .dust { animation: none; } .dust { opacity: .5; } }
+  .hero__lead { color: #E3D6C1; max-width: 470px; font-size: 1.1rem; line-height: 1.65; font-weight: 300; margin: 0; }
+  .hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; }
   .hero__video-ph {
     aspect-ratio: 16/10; border-radius: 16px; display: grid; place-items: center;
     background: radial-gradient(ellipse at 50% 60%, rgba(226,184,102,.35), rgba(0,0,0,0) 60%), #1a120c;
@@ -244,5 +266,4 @@ const testimonials = [
     .leader { grid-template-columns: 1fr; }
     .leader__photo { max-width: 180px; }
   }
-  .hero__img { display: block; width: 100%; height: auto; aspect-ratio: 880/468; object-fit: cover; border-radius: 16px; border: 1px solid var(--line-dark); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
 </style>
