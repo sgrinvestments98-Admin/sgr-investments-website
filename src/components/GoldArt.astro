@@ -1,18 +1,28 @@
 ---
-// Stand-in for the gold 3D hero renders. Replace with the real images in /public/art/.
+// Gold topic illustration for page heroes, picked from the label.
+import ArticleArt from './ArticleArt.astro';
 interface Props { label: string; }
 const { label } = Astro.props;
+const map: Record<string, string> = {
+  'Gold bull and bear': 'Briefcase',
+  'Gold books': 'Books',
+  'Gold chat bubble': 'Chat',
+  'Gold play button': 'Play',
+  'Gold seal': 'Seal',
+  'Gold coin stacks': 'SIPs',
+  'Gold shield': 'Insurance',
+  'Gold bond certificate': 'Bonds & FDs',
+  'Gold padlock': 'Padlock',
+  'Gold office towers': 'REITs',
+};
+const tag = map[label] ?? 'Markets';
+const id = 'hero-' + tag.replace(/[^a-z]/gi, '').toLowerCase();
 ---
 <div class="gold-art" role="img" aria-label={label}>
-  <div class="gold-art__shape"></div>
+  <ArticleArt tag={tag} id={id} />
 </div>
 <style>
-  .gold-art { width: 280px; aspect-ratio: 1; display: grid; place-items: center; position: relative; }
-  .gold-art__shape {
-    width: 70%; aspect-ratio: 1; border-radius: 28%;
-    background: radial-gradient(circle at 35% 30%, #fff1c9, #e2b866 45%, #a87a2c 80%);
-    box-shadow: 0 30px 60px rgba(0,0,0,.5), inset -10px -14px 30px rgba(90,60,10,.45);
-    transform: rotate(-8deg);
-  }
-  .gold-art span { position: absolute; bottom: 4px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-light); }
+  .gold-art { width: 340px; max-width: 100%; aspect-ratio: 200/140; position: relative;
+    background: radial-gradient(ellipse at 50% 55%, rgba(226,184,102,.22), transparent 65%); }
+  .gold-art :global(.art) { position: static; width: 100%; height: auto; }
 </style>
