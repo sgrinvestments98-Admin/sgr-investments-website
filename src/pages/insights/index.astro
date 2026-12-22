@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import GoldArt from '../components/GoldArt.astro';
-import Icon from '../components/Icon.astro';
-import { waLink } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import GoldArt from '../../components/GoldArt.astro';
+import Icon from '../../components/Icon.astro';
+import { waLink } from '../../data/site';
+import { latestNote } from '../../lib/notes';
 const articles = [
   { tag: 'SIPs', title: 'Why your SIP date matters less than you think', mins: 4 },
   { tag: 'Insurance', title: 'Waiting periods in health insurance, explained', mins: 5 },
@@ -21,12 +22,16 @@ const articles = [
 
   <section class="section section--dark">
     <div class="container feature">
-      <div class="feature__img"><span>[Feature image]</span></div>
+      <a class="feature__img" href={`/insights/market-note/${latestNote.slug}`} aria-hidden="true" tabindex="-1">
+        <span class="feature__month">{latestNote.month.split(' ')[0]}</span>
+        <span class="feature__year">{latestNote.month.split(' ')[1]}</span>
+        <span class="feature__label">Monthly market note</span>
+      </a>
       <div>
-        <span class="eyebrow">Monthly market note · <span class="ph">[Month Year]</span></span>
-        <h2><span class="ph">[This month in one page: what moved, and what it means for a long-term investor]</span></h2>
-        <p>A short, plain-language summary of the month, written for clients who do not follow the markets every day.</p>
-        <a href="#" class="link">Read the note →</a>
+        <span class="eyebrow">Monthly market note · {latestNote.month}</span>
+        <h2>{latestNote.title}</h2>
+        <p>{latestNote.summary}</p>
+        <a href={`/insights/market-note/${latestNote.slug}`} class="link">Read the note →</a>
       </div>
     </div>
   </section>
@@ -63,7 +68,12 @@ const articles = [
 <style>
   .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .feature__img, .article__img { border-radius: 14px; display: grid; place-items: center; font-size: .75rem; }
-  .feature__img { aspect-ratio: 16/10; background: #3a2c1f; border: 1px solid var(--line-dark); }
+  .feature__img { aspect-ratio: 16/10; border: 1px solid var(--line-dark); text-decoration: none; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 70px, rgba(255,235,200,.04) 70px 120px), radial-gradient(ellipse at 70% 30%, rgba(226,184,102,.3), transparent 60%), #2a1e15;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2.5rem; gap: .2rem; }
+  .feature__month { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 600; color: var(--heading-cream); line-height: 1; letter-spacing: -.03em; }
+  .feature__year { font-size: 1.4rem; color: var(--gold); }
+  .feature__label { position: absolute; bottom: 1.4rem; left: 2.5rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
   .feature h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
   .link { color: var(--orange); text-decoration: none; font-weight: 600; font-size: .9rem; }
   .articles { margin-top: 2rem; gap: 2rem 1.25rem; }

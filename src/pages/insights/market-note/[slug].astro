@@ -1,0 +1,65 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import { notes } from '../../../lib/notes';
+import { waLink } from '../../../data/site';
+export function getStaticPaths() {
+  return notes.map(n => ({ params: { slug: n.slug }, props: { note: n } }));
+}
+const { note } = Astro.props;
+const { Content } = note;
+const others = notes.filter(n => n.slug !== note.slug).slice(0, 6);
+---
+<Base title={`Monthly market note · ${note.month}`} description={note.summary}>
+  <PageHero eyebrow={`Monthly market note · ${note.month}`} title={note.title} crumbs={[{ label: 'Insights', href: '/insights' }, { label: note.month }]}>
+    <p>{note.summary}</p>
+  </PageHero>
+  <section class="section section--cream">
+    <div class="container note-layout">
+      <article class="note">
+        <p class="note__asof">Figures as of {note.dataAsOf}. Published {new Date(note.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+        <Content />
+        <div class="note__disclaimer">
+          <strong>Please note:</strong> This note is for information and education only. It is not personalised investment advice or a recommendation to buy or sell any security. SGR Investments is an AMFI-registered Mutual Fund Distributor (ARN-321706), not a SEBI-registered Investment Adviser or Research Analyst. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past performance may or may not be sustained in the future.
+        </div>
+      </article>
+      <aside class="note-side">
+        <div class="note-cta">
+          <h3>Want to know what this means for you?</h3>
+          <p>Send us a message and we will walk through your own plan.</p>
+          <a class="btn btn--green" href={waLink(`Hi SGR Investments, I read the ${note.month} market note and have a question.`)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+        {others.length > 0 && (
+          <div class="note-archive">
+            <p class="eyebrow">Earlier notes</p>
+            <ul>{others.map(o => <li><a href={`/insights/market-note/${o.slug}`}>{o.month}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .note-layout { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
+  .note { max-width: 720px; font-size: 1rem; color: #3d3128; }
+  .note__asof { font-size: .8rem; color: var(--muted-dark); }
+  .note :global(h2) { font-size: 1.45rem; margin: 2.2rem 0 .7rem; color: var(--ink); }
+  .note :global(ul) { padding-left: 1.2rem; }
+  .note :global(li) { margin-bottom: .4rem; }
+  .note :global(table) { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .88rem; margin: 1rem 0 1.5rem; }
+  .note :global(th) { text-align: left; padding: .75rem 1rem; border-bottom: 2px solid var(--orange); color: var(--ink); font-size: .78rem; }
+  .note :global(td) { padding: .65rem 1rem; border-bottom: 1px solid #eee3d3; }
+  .note :global(blockquote) { margin: 1.5rem 0; padding: 1rem 1.3rem; background: #fff; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; }
+  .note :global(blockquote p) { margin: 0; }
+  .note__disclaimer { margin-top: 2.5rem; font-size: .78rem; color: var(--muted-dark); border-top: 1px solid #e2d5c0; padding-top: 1.2rem; }
+  .note-side { position: sticky; top: 100px; display: grid; gap: 1.2rem; }
+  .note-cta { background: var(--bg-dark-2); color: var(--muted-light); border-radius: var(--radius); padding: 1.5rem; }
+  .note-cta h3 { color: var(--heading-cream); font-size: 1.1rem; }
+  .note-cta p { font-size: .88rem; }
+  .note-archive { background: #fff; border-radius: var(--radius); padding: 1.3rem; }
+  .note-archive ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .note-archive a { color: var(--text-dark); text-decoration: none; font-size: .9rem; }
+  .note-archive a:hover { color: var(--orange); }
+  @media (max-width: 900px) { .note-layout { grid-template-columns: 1fr; } .note-side { position: static; } }
+</style>
