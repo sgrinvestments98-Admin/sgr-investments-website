@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
         <h4>Explore</h4>
         <ul>
           {nav.map(i => <li><a href={i.href}>{i.label}</a></li>)}
-          <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio <span class="muted">(partner platform)</span></a></li>
+          {site.portfolioUrl !== '#' && <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio <span class="muted">(partner platform)</span></a></li>}
         </ul>
       </div>
       <div>

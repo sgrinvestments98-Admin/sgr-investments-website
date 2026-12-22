@@ -16,7 +16,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
       </ul>
     </nav>
     <div class="site-header__cta">
-      <a class="btn btn--ghost btn--sm" href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a>
+      {site.portfolioUrl !== '#' && <a class="btn btn--ghost btn--sm" href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a>}
       <a class="btn btn--cream btn--sm" href="/#plan">Get your plan</a>
     </div>
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
@@ -26,7 +26,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/') 
   <div class="mobile-nav" id="mobile-nav" hidden>
     <ul>
       {nav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
-      <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a></li>
+      {site.portfolioUrl !== '#' && <li><a href={site.portfolioUrl} target="_blank" rel="noopener">My Portfolio</a></li>}
     </ul>
     <a class="btn btn--cream" href="/#plan">Get your plan</a>
   </div>

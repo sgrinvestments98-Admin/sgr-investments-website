@@ -68,7 +68,7 @@ export const servicePages: ServicePage[] = [
     ],
     steps: [
       { t: 'Understand your needs', d: 'Who needs cover, existing policies from work, health history and budget.' },
-      { t: 'Compare plans', d: 'Side-by-side options from the insurers we work with ([list insurers]), with the trade-offs explained.' },
+      { t: 'Compare plans', d: 'Side-by-side options from the insurers we work with, with the trade-offs explained.' },
       { t: 'Apply', d: 'Proposal forms and medicals arranged, with the premium paid directly to the insurer.' },
       { t: 'Claims and renewals', d: 'We help you file claims and remind you before every renewal date.' },
     ],
@@ -103,7 +103,7 @@ export const servicePages: ServicePage[] = [
     steps: [
       { t: 'Your income need', d: 'How much regular income you want, when, and for how long.' },
       { t: 'Compare issues', d: 'Rating, maturity, coupon, yield and liquidity of suitable bonds, side by side.' },
-      { t: 'You invest', d: 'You buy through [name and SEBI registration number of the broker or platform]; we explain the choices and help with the paperwork.' },
+      { t: 'You invest', d: 'You buy through a SEBI-registered broker or platform; we explain the choices and help with the paperwork.' },
       { t: 'Track', d: 'Coupon dates, maturities and rating changes, with a reminder before money falls due.' },
     ],
     goodToKnowTitle: 'Before you invest',
@@ -112,7 +112,7 @@ export const servicePages: ServicePage[] = [
       { t: 'Interest-rate risk', d: 'Bond prices fall when interest rates rise. This matters if you sell before maturity.' },
       { t: 'Liquidity', d: 'Some bonds trade rarely, so selling early can take time or mean a lower price.' },
     ],
-    note: 'Bonds carry credit, interest-rate and liquidity risk. A bond’s yield is not a guaranteed return if you sell before maturity or if the issuer defaults. Read the offer document and rating report before investing. Bonds are bought through [name and SEBI registration number of the broker or platform]; SGR Investments does not execute the transaction.',
+    note: 'Bonds carry credit, interest-rate and liquidity risk. A bond’s yield is not a guaranteed return if you sell before maturity or if the issuer defaults. Read the offer document and rating report before investing. Bonds are bought through a SEBI-registered broker or platform; SGR Investments does not execute the transaction.',
     faqs: [
       { q: 'Is a bond’s yield guaranteed?', a: 'No. The coupon is fixed for most bonds, but you only earn the quoted yield if you hold to maturity and the issuer pays in full. Selling early or a default changes what you actually get.' },
       { q: 'How are bond returns taxed?', a: 'Interest is generally taxed at your income-tax slab rate. Gains on selling depend on the type of bond and how long you held it. Tax rules change, so check with your tax adviser; we explain the basics before you invest.' },
@@ -123,7 +123,7 @@ export const servicePages: ServicePage[] = [
     title: 'Corporate Fixed Deposits',
     eyebrow: 'Services · Fixed deposits',
     heading: 'Corporate fixed deposits, with the risks spelt out.',
-    intro: 'For investors who want a fixed interest rate over a chosen tenure, we help you place deposits with [issuers]. We share the issuer’s credit rating, rate, tenure and premature withdrawal terms before you decide.',
+    intro: 'For investors who want a fixed interest rate over a chosen tenure, we help you place deposits with established, rated issuers. We share the issuer’s credit rating, rate, tenure and premature withdrawal terms before you decide.',
     art: 'Gold padlock',
     helps: [
       'Deposits with rated corporate and NBFC issuers',
@@ -156,7 +156,7 @@ export const servicePages: ServicePage[] = [
     title: 'REITs',
     eyebrow: 'Services · REITs',
     heading: 'Real estate income, without buying a building.',
-    intro: 'Real estate investment trusts are listed on stock exchanges and pass on income from rent-earning properties such as offices and malls. We explain the distributions, the price movements and the tax treatment. You buy through your own broker, [name and registration of your broker].',
+    intro: 'Real estate investment trusts are listed on stock exchanges and pass on income from rent-earning properties such as offices and malls. We explain the distributions, the price movements and the tax treatment. You buy through your own SEBI-registered broker.',
     art: 'Gold office towers',
     helps: [
       'How REITs work and what they own',
@@ -169,7 +169,7 @@ export const servicePages: ServicePage[] = [
     steps: [
       { t: 'Understand REITs', d: 'What you own, how income is earned and what can go wrong.' },
       { t: 'Compare REITs', d: 'Property type, occupancy, debt levels and distribution history.' },
-      { t: 'Buy on the exchange', d: 'You buy through [name and registration of your broker], in your own demat account.' },
+      { t: 'Buy on the exchange', d: 'You buy through your own SEBI-registered broker, in your own demat account.' },
       { t: 'Track', d: 'Distribution dates and a yearly look at how your REIT units fit.' },
     ],
     goodToKnowTitle: 'Before you invest',
@@ -178,7 +178,7 @@ export const servicePages: ServicePage[] = [
       { t: 'Income is not fixed', d: 'Distributions depend on rents and occupancy and are not guaranteed.' },
       { t: 'Tax', d: 'Different parts of a distribution are taxed differently. Check with your tax adviser.' },
     ],
-    note: 'REIT units are traded on exchanges and their prices can fall as well as rise. Distributions are not guaranteed. Read the offer document and risk factors before investing. REIT purchases are made by you through [name and registration of the broker]; SGR Investments does not execute the transaction.',
+    note: 'REIT units are traded on exchanges and their prices can fall as well as rise. Distributions are not guaranteed. Read the offer document and risk factors before investing. REIT purchases are made by you through your SEBI-registered broker; SGR Investments does not execute the transaction.',
     faqs: [
       { q: 'How much do I need to start?', a: 'REITs trade in units on the exchange, and you can usually buy a single unit, so the starting amount is the price of one unit plus brokerage. You need a demat and trading account.' },
       { q: 'Is a REIT the same as buying property?', a: 'No. You own units of a trust that owns many properties, not a building yourself. You get a share of rental income and can sell on the exchange, but you have no say in the property and the unit price moves with the market.' },

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleArt from '../components/ArticleArt.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PlanQuiz from '../components/PlanQuiz.astro';
@@ -37,10 +38,9 @@ const testimonials = [
       </div>
       <div class="hero__media">
         <!-- Swap for: <video autoplay muted loop playsinline poster="/art/bull-bear.jpg" src="/art/bull-bear.mp4"></video> -->
-        <div class="hero__video-ph" role="img" aria-label="Gold bull and bear facing each other">
-          <span>[Looping video: gold bull and bear]</span>
+        <div class="hero__video-ph hero__art" role="img" aria-label="Gold market chart rising over time">
+          <ArticleArt tag="Markets" id="hero" />
         </div>
-        <p class="hero__caption">On the live site this plays as a looping video: the bull holds its ground as the bear steps back.</p>
       </div>
     </div>
   </section>
@@ -164,7 +164,7 @@ const testimonials = [
           </figure>
         ))}
       </div>
-      <p class="fineprint">Testimonials reflect individual experiences and are not a guarantee of future results. <span class="ph">[Confirm testimonial use is permitted under AMFI and IRDAI advertising rules before publishing.]</span></p>
+      <p class="fineprint">Testimonials reflect individual experiences and are not a guarantee of future results.</p>
     </div>
   </section>
 
@@ -247,4 +247,6 @@ const testimonials = [
     .leader { grid-template-columns: 1fr; }
     .leader__photo { max-width: 180px; }
   }
+  .hero__art { position: relative; }
+  .hero__art :global(.art) { width: 80%; right: 10%; top: 14%; }
 </style>
