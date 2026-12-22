@@ -62,12 +62,21 @@ export const serviceCards = [
   { slug: 'reits', title: 'REITs', short: 'Exposure to rent-earning real estate through exchange-listed REIT units.', icon: 'building' },
 ];
 
-// Balaji's top 10. `cover` is a file in /public/reels/ once downloaded; titles still to confirm.
+// Balaji's top 10. Covers live in /public/reels/<id>.jpg.
 type Reel = { n: string; platform: 'Instagram' | 'YouTube' | 'Facebook'; url: string; embed?: string; cover?: string; title: string };
-const ig = (id: string) => ({ platform: 'Instagram' as const, url: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
-const yt = (id: string) => ({ platform: 'YouTube' as const, url: `https://www.youtube.com/shorts/${id}`, embed: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`, cover: `https://i.ytimg.com/vi/${id}/hq720.jpg` });
-const fb = (id: string) => ({ platform: 'Facebook' as const, url: `https://www.facebook.com/share/r/${id}/` });
-export const reels: Reel[] = [
-  ig('DdgRZyET37F'), ig('Dcya0x-qcHP'), ig('Db0HbjsxjMo'), ig('DaIZYYGTMVR'), ig('DctOlx5zqAG'),
-  ig('DfMuxezzE38'), yt('iiOv4Zmg9mQ'), yt('wI4p7oytnhs'), fb('1EqeSUfWya'), fb('1FHhdkgjMo'),
-].map((r, i) => ({ ...r, n: String(i + 1).padStart(2, '0'), title: '[Reel title]' }));
+const ig = (id: string) => ({ platform: 'Instagram' as const, cover: `/reels/${id}.jpg`, url: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
+const yt = (id: string) => ({ platform: 'YouTube' as const, url: `https://www.youtube.com/shorts/${id}`, embed: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`, cover: `/reels/${id}.jpg` });
+const fb = (id: string) => ({ platform: 'Facebook' as const, cover: `/reels/${id}.jpg`, url: `https://www.facebook.com/share/r/${id}/` });
+const list: [Omit<Reel, 'n' | 'title'>, string][] = [
+  [ig('DdgRZyET37F'), 'How compounding grows your SIP'],
+  [ig('Dcya0x-qcHP'), 'SIP planning for couples'],
+  [ig('Db0HbjsxjMo'), 'Step-up SIP: how it works'],
+  [ig('DaIZYYGTMVR'), 'Choosing the right insurance for your family'],
+  [ig('DctOlx5zqAG'), 'Combining investments for income and growth'],
+  [ig('DfMuxezzE38'), 'Planning for your child’s future'],
+  [yt('iiOv4Zmg9mQ'), '₹1 Crore Challenge: Build Wealth or Buy Luxury?'],
+  [yt('wI4p7oytnhs'), 'Rich Mindset vs Poor Mindset'],
+  [fb('1EqeSUfWya'), 'How long to reach ₹1 crore?'],
+  [fb('1FHhdkgjMo'), 'Money Habits: Good, Bad & Ugly'],
+];
+export const reels: Reel[] = list.map(([r, title], i) => ({ ...r, title, n: String(i + 1).padStart(2, '0') }));
