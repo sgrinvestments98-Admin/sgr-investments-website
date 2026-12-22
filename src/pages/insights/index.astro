@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { waLink } from '../../data/site';
 import { latestNote } from '../../lib/notes';
 import { articles } from '../../lib/articles';
+import ArticleArt from '../../components/ArticleArt.astro';
 ---
 <Base title="Insights" description="Plain-language notes on mutual funds, insurance, bonds and markets from SGR Investments, Chennai.">
   <PageHero eyebrow="Insights" title="Short reads for long-term investors." crumbs={[{ label: 'Insights' }]}>
@@ -36,7 +37,7 @@ import { articles } from '../../lib/articles';
       <div class="grid grid-3 articles">
         {articles.map(a => (
           <a class="article" href={`/insights/${a.slug}`}>
-            <div class="article__img" aria-hidden="true"><span class="article__imgtag">{a.tag}</span></div>
+            <div class="article__img" aria-hidden="true"><ArticleArt tag={a.tag} id={a.slug} /><span class="article__imgtag">{a.tag}</span></div>
             <span class="article__tag">{a.tag}</span>
             <h3>{a.title}</h3>
             <p>{a.mins} min read</p>
@@ -71,9 +72,9 @@ import { articles } from '../../lib/articles';
   .link { color: var(--orange); text-decoration: none; font-weight: 600; font-size: .9rem; }
   .articles { margin-top: 2rem; gap: 2rem 1.25rem; }
   .article { text-decoration: none; color: inherit; }
-  .article__img { aspect-ratio: 16/10; margin-bottom: 1rem; place-items: end start; padding: 1.4rem 1.6rem;
+  .article__img { aspect-ratio: 16/10; margin-bottom: 1rem; position: relative; overflow: hidden; place-items: end start; padding: 1.4rem 1.6rem;
     background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 60px, rgba(255,235,200,.05) 60px 100px), radial-gradient(ellipse at 75% 25%, rgba(226,184,102,.35), transparent 60%), #2a1e15; }
-  .article__imgtag { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; color: var(--heading-cream); letter-spacing: -.02em; }
+  .article__imgtag { position: relative; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; color: var(--heading-cream); letter-spacing: -.02em; }
   .article__tag { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
   .article h3 { font-size: 1.05rem; margin: .3rem 0; }
   .article:hover h3 { color: var(--orange-deep); }
