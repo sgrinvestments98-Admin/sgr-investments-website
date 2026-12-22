@@ -2,9 +2,29 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 interface Props { title: string; description?: string; }
-const { title, description = 'SGR Investments, Chennai: mutual funds, insurance, bonds and deposits since 1998, with every cost shown upfront.' } = Astro.props;
-const fullTitle = title === 'Home' ? 'SGR Investments · Chennai, since 1998' : `${title} · SGR Investments`;
+const { title, description = 'SGR Investments, Thiruvanmiyur, Chennai: AMFI-registered mutual fund distributor (ARN-321706) and IRDAI licensed insurance agent since 1998. SIPs, health and term insurance, bonds, corporate FDs and REITs, with every cost shown upfront.' } = Astro.props;
+const fullTitle = title === 'Home' ? 'SGR Investments | Mutual Funds, Insurance & Bonds in Chennai since 1998' : `${title} · SGR Investments, Chennai`;
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site).href;
+const ogImage = new URL('/art/bull-bear.jpg', Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  name: site.name,
+  legalName: site.legalName,
+  url: 'https://sgrinvestments.in',
+  logo: 'https://sgrinvestments.in/logo-original.png',
+  image: ogImage,
+  description: 'AMFI-registered mutual fund distributor (ARN-321706) and IRDAI licensed insurance agent in Thiruvanmiyur, Chennai, serving families since 1998. Mutual funds, SIPs, health and term insurance, bonds, corporate FDs and REITs.',
+  foundingDate: '1998',
+  email: site.email,
+  telephone: site.phones.map(p => p.label.replace(/\s/g, '')),
+  address: { '@type': 'PostalAddress', streetAddress: 'No-14, 1st Floor, Raksha Complex, TM Maistry Street, Vannanthurai', addressLocality: 'Thiruvanmiyur, Chennai', addressRegion: 'Tamil Nadu', postalCode: '600041', addressCountry: 'IN' },
+  areaServed: 'IN',
+  sameAs: Object.values(site.social),
+};
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -13,7 +33,18 @@ const fullTitle = title === 'Home' ? 'SGR Investments · Chennai, since 1998' : 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SGR Investments" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Saira:wght@600&display=swap" rel="stylesheet" />
