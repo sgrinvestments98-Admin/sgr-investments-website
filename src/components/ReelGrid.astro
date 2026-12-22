@@ -1,57 +1,96 @@
 ---
+import Icon from './Icon.astro';
 import { reels } from '../data/site';
+import { ph } from '../lib/ph';
 interface Props { count?: number; filters?: boolean; }
 const { count = 10, filters = false } = Astro.props;
 const list = reels.slice(0, count);
+const iconFor = { Instagram: 'instagram', YouTube: 'youtube', Facebook: 'facebook' } as const;
 ---
 {filters && (
   <div class="reel-head"><slot name="head" />
-  <div class="reel-filters" role="group" aria-label="Filter reels">
-    {['all', 'sips', 'tax', 'insurance', 'markets'].map((f, i) => (
-      <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f === 'all' ? 'All' : f === 'sips' ? 'SIPs' : f[0].toUpperCase() + f.slice(1)}</button>
+  <div class="reel-filters" role="group" aria-label="Filter by platform">
+    {['All', 'Instagram', 'YouTube', 'Facebook'].map((f, i) => (
+      <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
     ))}
   </div></div>
 )}
 <div class="reel-grid">
   {list.map(r => (
-    <a class="reel" href={r.url} data-topic={r.topic}>
-      <div class="reel__cover">
+    <div class="reel" data-platform={r.platform}>
+      <a class="reel__cover" href={r.url} target="_blank" rel="noopener" data-embed={r.embed} aria-label={`Watch reel ${r.n} on ${r.platform}`}>
+        {r.cover ? <img src={r.cover} alt="" loading="lazy" /> : <span class={`reel__bg reel__bg--${r.platform.toLowerCase()}`} />}
         <span class="reel__n">{r.n}</span>
-        {filters && <span class:list={['reel__tag', { yt: r.platform === 'YouTube' }]}>{r.platform}</span>}
-        <span class="reel__ph">[Reel or video cover]</span>
-      </div>
-      <p class="reel__title"><span class="ph">{r.title}</span></p>
-      <p class="reel__meta">{filters && <><span class="ph">{r.views}</span> · </>}Talk to us about this →</p>
-    </a>
+        <span class="reel__tag"><Icon name={iconFor[r.platform]} /> {r.platform}</span>
+        <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      </a>
+      <p class="reel__title" set:html={ph(r.title)} />
+      <a class="reel__meta" href="/contact">Talk to us about this →</a>
+    </div>
   ))}
 </div>
-{filters && (
-  <script>
-    const btns = document.querySelectorAll<HTMLButtonElement>('.reel-filters button');
-    btns.forEach(b => b.addEventListener('click', () => {
-      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>('.reel').forEach(r => {
-        r.hidden = b.dataset.filter !== 'all' && r.dataset.topic !== b.dataset.filter;
-      });
-    }));
-  </script>
-)}
+
+<dialog class="reel-modal" aria-label="Video player">
+  <button type="button" class="reel-modal__close" aria-label="Close">×</button>
+  <div class="reel-modal__frame"></div>
+</dialog>
+
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('.reel-modal');
+  const frame = modal?.querySelector<HTMLElement>('.reel-modal__frame');
+  document.querySelectorAll<HTMLAnchorElement>('.reel__cover[data-embed]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (!modal || !frame || !a.dataset.embed || window.innerWidth < 640) return; // phones: open the app/site
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = a.dataset.embed;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.title = a.getAttribute('aria-label') || 'Video';
+      frame.replaceChildren(iframe);
+      modal.showModal();
+    });
+  });
+  const close = () => { modal?.close(); frame?.replaceChildren(); };
+  modal?.querySelector('.reel-modal__close')?.addEventListener('click', close);
+  modal?.addEventListener('click', e => { if (e.target === modal) close(); });
+  modal?.addEventListener('close', () => frame?.replaceChildren());
+
+  const btns = document.querySelectorAll<HTMLButtonElement>('.reel-filters button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.reel').forEach(r => {
+      r.hidden = b.dataset.filter !== 'All' && r.dataset.platform !== b.dataset.filter;
+    });
+  }));
+</script>
+
 <style>
   .reel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-  .reel { text-decoration: none; color: inherit; }
   .reel[hidden] { display: none; }
-  .reel__cover { position: relative; aspect-ratio: 9/16; max-height: 300px; width: 100%; background: #3a2c1f; border: 1px solid var(--line-dark); border-radius: 12px; }
-  .reel__n { position: absolute; top: .8rem; left: 1rem; font-size: 1.5rem; color: var(--heading-cream); font-weight: 500; }
-  .reel__tag { position: absolute; top: .9rem; right: .8rem; font-size: .6rem; background: #1a1410; color: #fff; padding: .15rem .45rem; border-radius: 4px; }
-  .reel__tag.yt { color: #ff6b4a; }
-  .reel__ph { position: absolute; bottom: .8rem; left: 1rem; font-size: .7rem; color: var(--muted-light); }
+  .reel__cover { position: relative; display: block; aspect-ratio: 9/16; max-height: 320px; width: 100%; overflow: hidden; background: #3a2c1f; border: 1px solid var(--line-dark); border-radius: 12px; color: #fff; }
+  .reel__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel__bg { position: absolute; inset: 0; }
+  .reel__bg--instagram { background: radial-gradient(circle at 30% 110%, #f9a03f 0, #e4405f 45%, #833ab4 90%); opacity: .55; }
+  .reel__bg--facebook { background: linear-gradient(160deg, #1877f2, #0b3d91); opacity: .5; }
+  .reel__cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 30%, transparent 65%, rgba(0,0,0,.55)); }
+  .reel__n { position: absolute; z-index: 1; top: .8rem; left: 1rem; font-size: 1.5rem; color: var(--heading-cream); font-weight: 500; }
+  .reel__tag { position: absolute; z-index: 1; bottom: .8rem; left: .8rem; display: inline-flex; gap: .35rem; align-items: center; font-size: .68rem; background: rgba(0,0,0,.55); padding: .25rem .55rem; border-radius: 999px; }
+  .reel__play { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(246,227,189,.92); color: var(--ink); display: grid; place-items: center; transition: transform .15s; }
+  .reel__cover:hover .reel__play { transform: translate(-50%, -50%) scale(1.08); }
   .reel__title { margin: .7rem 0 .2rem; color: var(--heading-cream); font-size: .9rem; font-weight: 600; }
-  .reel__meta { font-size: .75rem; color: var(--muted-light); }
+  .reel__meta { font-size: .75rem; color: var(--muted-light); text-decoration: none; }
+  .reel__meta:hover { color: var(--orange); }
   .reel-head { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
   .reel-head :global(h2) { margin: 0; }
   .reel-filters { display: flex; gap: .5rem; flex-wrap: wrap; }
   .reel-filters button { font: inherit; font-size: .8rem; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--cream); cursor: pointer; }
   .reel-filters button[aria-pressed="true"] { background: var(--heading-cream); color: var(--ink); }
+  .reel-modal { border: 0; padding: 0; background: transparent; width: min(420px, 92vw); overflow: visible; }
+  .reel-modal::backdrop { background: rgba(10,7,5,.82); }
+  .reel-modal__frame { aspect-ratio: 9/16; max-height: 86vh; background: #000; border-radius: 14px; overflow: hidden; }
+  .reel-modal__frame :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .reel-modal__close { position: absolute; top: -2.6rem; right: 0; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; line-height: 1; }
   @media (max-width: 1000px) { .reel-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 600px) { .reel-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>

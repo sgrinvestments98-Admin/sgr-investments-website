@@ -62,11 +62,12 @@ export const serviceCards = [
   { slug: 'reits', title: 'REITs', short: 'Exposure to rent-earning real estate through exchange-listed REIT units.', icon: 'building' },
 ];
 
-export const reels = Array.from({ length: 10 }, (_, i) => ({
-  n: String(i + 1).padStart(2, '0'),
-  title: '[Reel title]',
-  views: '[Views]',
-  platform: [2, 5, 9].includes(i) ? 'YouTube' : 'Reel',
-  topic: ['sips', 'tax', 'insurance', 'markets', 'sips', 'markets', 'tax', 'insurance', 'sips', 'markets'][i],
-  url: '#',
-}));
+// Balaji's top 10. `cover` is a file in /public/reels/ once downloaded; titles still to confirm.
+type Reel = { n: string; platform: 'Instagram' | 'YouTube' | 'Facebook'; url: string; embed?: string; cover?: string; title: string };
+const ig = (id: string) => ({ platform: 'Instagram' as const, url: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
+const yt = (id: string) => ({ platform: 'YouTube' as const, url: `https://www.youtube.com/shorts/${id}`, embed: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`, cover: `https://i.ytimg.com/vi/${id}/hq720.jpg` });
+const fb = (id: string) => ({ platform: 'Facebook' as const, url: `https://www.facebook.com/share/r/${id}/` });
+export const reels: Reel[] = [
+  ig('DdgRZyET37F'), ig('Dcya0x-qcHP'), ig('Db0HbjsxjMo'), ig('DaIZYYGTMVR'), ig('DctOlx5zqAG'),
+  ig('DfMuxezzE38'), yt('iiOv4Zmg9mQ'), yt('wI4p7oytnhs'), fb('1EqeSUfWya'), fb('1FHhdkgjMo'),
+].map((r, i) => ({ ...r, n: String(i + 1).padStart(2, '0'), title: '[Reel title]' }));
