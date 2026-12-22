@@ -14,7 +14,7 @@ export const site = {
     { label: '+91 99400 15144', href: 'tel:+919940015144' },
   ],
   portfolioUrl: '#', // [partner platform URL]
-  hours: 'Visits by appointment',
+  hours: 'Mon–Sat, 10 am – 7 pm · Sunday closed',
   arn: 'ARN-321706',
   arnValidTill: '13-Feb-2028',
   euin: '636921, 621698, 631114',
