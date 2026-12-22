@@ -16,6 +16,22 @@ const fill = `url(#${g})`, side = `url(#${s})`, dark = '#3a2a1c';
     <filter id={d} x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".45" /></filter>
   </defs>
   <g filter={`url(#${d})`}>
+  {tag === 'Market note' && (
+    <>
+      <rect x="58" y="16" width="92" height="112" rx="8" fill={side} transform="rotate(8 104 72)" />
+      <rect x="50" y="14" width="92" height="112" rx="8" fill={fill} />
+      <rect x="62" y="26" width="50" height="8" rx="3" fill={dark} opacity=".75" />
+      <rect x="62" y="40" width="68" height="4" rx="2" fill={dark} opacity=".3" />
+      <rect x="62" y="49" width="60" height="4" rx="2" fill={dark} opacity=".3" />
+      <rect x="62" y="62" width="68" height="36" rx="4" fill={dark} opacity=".12" />
+      {[[68,84,10],[80,78,16],[92,82,12],[104,72,22],[116,66,28]].map(([x,y,h]) => <rect x={x} y={y} width="7" height={h} rx="1.5" fill={dark} opacity=".6" />)}
+      <path d="M66 84 L84 76 L96 80 L110 68 L126 62" fill="none" stroke="#fff1c9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="62" y="106" width="68" height="4" rx="2" fill={dark} opacity=".3" />
+      <rect x="62" y="115" width="44" height="4" rx="2" fill={dark} opacity=".3" />
+      <circle cx="160" cy="104" r="22" fill={fill} stroke="#7a5520" stroke-width="1.5" />
+      <text x="160" y="112" text-anchor="middle" font-size="22" font-weight="700" fill={dark}>₹</text>
+    </>
+  )}
   {tag === 'SIPs' && (
     <>
       <rect x="40" y="22" width="84" height="80" rx="10" fill={fill} />
