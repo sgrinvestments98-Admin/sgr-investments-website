@@ -17,6 +17,9 @@ const help = [
 ];
 
 const testimonials = [
+  { quote: 'Growing wealth through investments has been made very simple for us by your sincere efforts, professional approach & vast experience. Your recommendations are purely based on the merits of the financial potential of the funds suggested. You are very transparent in discussing the risks & benefits in an unbiased manner.', who: 'C. J. Jayakumar Jain', role: 'General Manager, Springfeel Polyurethane Foams Pvt. Ltd.' },
+  { quote: 'We are regular customers of SGR Investments for more than 23 years. Very knowledgeable financial advisers, guiding us on every aspect we require and very friendly in nature. We recommend them to all who seek guidance in financial matters.', who: 'K. Ramamurthy', role: 'Retired RBI Staff' },
+  { quote: 'I would like to thank SGR Investments for their untiring work towards wealth creation and preservation for my family for 3 generations. The transmission process between the generations has been made easy with their help. Thank you, Govindarajan sir, for your service over 25 years plus.', who: 'Sheetal Kumar', role: 'Chartered Accountant' },
   { quote: 'Personal tailor made advices to suit individual requirements and follow up services is the USP of Govindarajan’s financial advisory services.', who: 'Rajendran MD', role: 'Retired Manager, State Trading Corporation (STC)' },
   { quote: 'His approach is not just introducing the product to the customer and selling it, but the end to end hands on service he offers.', who: 'Sudharshan', role: 'Behindwoods' },
   { quote: 'I started following Balaji on Instagram for his simple money tips. When I finally reached out, he explained everything patiently, set up my SIPs and health cover around my goals, and still checks in with me regularly.', who: 'Hemalekha', role: 'HR, Accenture' },
@@ -158,14 +161,24 @@ const dust = [[34,19,7.6,4.8,.74],[12,1,9.4,11,1.32],[11,14,10.1,4.3,1.3],[17,16
   <!-- Testimonials -->
   <section class="section section--cream">
     <div class="container">
-      <h2>In our clients' words</h2>
-      <div class="grid grid-3">
-        {testimonials.map(t => (
-          <figure class:list={['card', 'quote', { 'quote--ph': t.ph }]}>
-            <blockquote>{t.ph ? <span class="ph">{t.quote}</span> : `“${t.quote}”`}</blockquote>
-            <figcaption><strong>{t.who}</strong> · {t.ph ? <span class="ph">{t.role}</span> : t.role}</figcaption>
-          </figure>
-        ))}
+      <div class="tst__head">
+        <h2>In our clients' words</h2>
+        <div class="tst__nav">
+          <button type="button" class="tst__btn" data-dir="-1" aria-label="Previous testimonial">←</button>
+          <button type="button" class="tst__btn" data-dir="1" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+      <div class="tst" aria-roledescription="carousel" aria-label="Client testimonials">
+        <div class="tst__track">
+          {testimonials.map((t, i) => (
+            <figure class="card quote" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`}>
+              <span class="quote__mark" aria-hidden="true">“</span>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption><strong>{t.who}</strong><span>{t.role}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="tst__dots" aria-hidden="true">{testimonials.map((_, i) => <span class:list={['tst__dot', { on: i === 0 }]}></span>)}</div>
       </div>
       <p class="fineprint">Testimonials reflect individual experiences and are not a guarantee of future results.</p>
     </div>
@@ -249,9 +262,22 @@ const dust = [[34,19,7.6,4.8,.74],[12,1,9.4,11,1.32],[11,14,10.1,4.3,1.3],[17,16
   .see-all { color: var(--heading-cream); font-size: .9rem; }
   .follow-label { margin-top: 3rem; }
 
-  .quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
-  .quote blockquote { margin: 0 0 1.5rem; font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
-  .quote figcaption { font-size: .8rem; color: var(--muted-dark); }
+  .tst__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .tst__nav { display: flex; gap: .5rem; }
+  .tst__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cdb892; background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+  .tst__btn:hover { background: var(--ink); color: #F4D9A0; }
+  .tst__track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: .5rem 0 1rem; }
+  .tst__track::-webkit-scrollbar { display: none; }
+  .quote { margin: 0; flex: 0 0 calc((100% - 2.5rem) / 3); scroll-snap-align: start; display: flex; flex-direction: column; position: relative; }
+  .quote__mark { font-family: 'Anton', serif; font-size: 4rem; line-height: .8; color: var(--orange); opacity: .5; height: 2rem; }
+  .quote blockquote { margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.6; color: var(--ink); flex: 1; }
+  .quote figcaption { font-size: .8rem; color: var(--muted-dark); display: flex; flex-direction: column; gap: .15rem; border-top: 1px solid #eee3d3; padding-top: .9rem; }
+  .quote figcaption strong { color: var(--ink); font-size: .9rem; }
+  .tst__dots { display: flex; justify-content: center; gap: .45rem; }
+  .tst__dot { width: 8px; height: 8px; border-radius: 999px; background: #d9cbb3; transition: width .3s, background .3s; }
+  .tst__dot.on { width: 22px; background: var(--orange); }
+  @media (max-width: 900px) { .quote { flex-basis: calc((100% - 1.25rem) / 2); } }
+  @media (max-width: 600px) { .quote { flex-basis: 88%; } .tst__nav { display: none; } }
   .quote--ph { background: transparent; border: 1px dashed #c8b89f; }
   .quote--ph blockquote { font-size: .9rem; }
   .fineprint { font-size: .72rem; color: var(--muted-dark); margin-top: 1.5rem; }
@@ -266,3 +292,27 @@ const dust = [[34,19,7.6,4.8,.74],[12,1,9.4,11,1.32],[11,14,10.1,4.3,1.3],[17,16
     .leader__photo { max-width: 180px; }
   }
 </style>
+<script>
+  const root = document.querySelector('.tst');
+  if (root) {
+    const track = root.querySelector('.tst__track');
+    const cards = [...track.children];
+    const dots = [...root.querySelectorAll('.tst__dot')];
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const index = () => Math.round(track.scrollLeft / step());
+    const go = (dir) => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (dir > 0 && track.scrollLeft >= max) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step() });
+    };
+    track.addEventListener('scroll', () => { const i = index(); dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
+    document.querySelectorAll('.tst__btn').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.dir))));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false;
+    ['mouseenter', 'focusin', 'touchstart'].forEach(e => root.addEventListener(e, () => paused = true, { passive: true }));
+    ['mouseleave', 'focusout'].forEach(e => root.addEventListener(e, () => paused = false));
+    root.addEventListener('touchend', () => setTimeout(() => paused = false, 4000));
+    if (!reduce) setInterval(() => { if (!paused && !document.hidden) go(1); }, 5000);
+  }
+</script>
